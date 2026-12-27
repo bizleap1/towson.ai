@@ -8,30 +8,24 @@ export const NAV_LINKS = [
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: "AI-TRANSFORMATIE VOOR ORGANISATIES",
-  headlineLine1: "AI die past bij je organisatie.",
-  headlineLine2: "En werkt in de praktijk.",
+  headline: "Van AI ambitie naar",
+  headlineAccent: "resultaat in de praktijk",
   description:
-    "Towson.AI helpt om AI-ideeën te vertalen naar onderbouwde keuzes en bruikbare toepassingen. Dat doen we door besturing, architectuur en cultuur te verbinden — met aandacht voor mensen, processen en data.",
-  primaryCta: "Boek een gesprek",
-  secondaryCta: "Bekijk onze aanpak",
-  pillars: [
-    {
-      id: "mensen",
-      label: "Mensen",
-      subtitle: "Draagvlak, vaardigheden & bewust gebruik",
-    },
-    {
-      id: "processen",
-      label: "Processen",
-      subtitle: "Werkwijzen, besluitvorming & eigenaarschap",
-    },
-    {
-      id: "data-ai",
-      label: "Data & AI",
-      subtitle: "Betrouwbare gegevens, systemen & toepassing",
-    },
+    "Towson.AI helpt organisaties richting kiezen, AI verantwoord organiseren en toepassingen werkend krijgen. We verbinden strategie, technologie en verandering, zodat medewerkers ermee aan de slag kunnen.",
+  primaryCta: "Contact",
+  secondaryCta: "Onze diensten",
+  topics: [
+    { label: "AI implementatie", href: "#wat-we-doen" },
+    { label: "AI-strategie", href: "#wat-we-doen" },
+    { label: "AI training", href: "#trainingen" },
+    { label: "AI automatisering", href: "#wat-we-doen" },
   ],
+  pillars: ["Mensen", "Processen", "Data en AI"],
+  connectors: {
+    top: ["Lean Agile", "transformatie"],
+    left: ["Digitale", "Adoptie"],
+    right: ["Digitalisering", "processen"],
+  },
 };
 
 export const PROBLEM_SECTION = {

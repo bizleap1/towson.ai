@@ -1,12 +1,13 @@
-import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { MotionConfig } from "framer-motion";
 import "./globals.css";
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Instrument Sans, self-hosted (same typeface as the Aiveeno site)
+const manrope = localFont({
+  src: "./fonts/instrument-sans-latin.woff2",
   variable: "--font-manrope",
   display: "swap",
+  weight: "400 700",
 });
 
 export const metadata = {

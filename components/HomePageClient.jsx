@@ -35,8 +35,9 @@ export default function HomePageClient() {
       <Navbar onOpenContact={handleOpenContact} />
 
       <main id="main-content" className="flex-1">
-        <HeroSection onOpenContact={handleOpenContact} />
-        <ProblemSection />
+        <HeroSection onOpenContact={handleOpenContact}>
+          <ProblemSection />
+        </HeroSection>
         <ThreeQuestionsSection />
         <ServicesSection onOpenContact={handleOpenContact} />
         <ApproachSection />
