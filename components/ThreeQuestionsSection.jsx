@@ -1,15 +1,12 @@
 "use client";
 
-/**
- * Three questions as three tall cards. Each card carries one flat shape on a dot grid;
- * on hover the card turns dark and the shape grows, like the reference's playful shape language.
- */
-
+import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { THREE_QUESTIONS } from "@/data/towsonData";
-import { Asterisk, Eyebrow, PillarShape, DotMatrix, AMBER, BLUE, ROSE } from "./DesignMarks";
-import { LineReveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
+import { Eyebrow, PillarShape, AMBER, BLUE, ROSE } from "./DesignMarks";
+import { LineReveal } from "./MotionPrimitives";
 
-// Kan het? = architectuur (tile), Mag het? = besturing (diamond), Willen we het? = cultuur (circle)
+// Kan het? = architectuur (orange rounded square), Mag het? = besturing (blue diamond), Willen we het? = cultuur (muted crimson circle)
 const LOOK = {
   "kan-het": { kind: "tile", colour: AMBER },
   "mag-het": { kind: "diamond", colour: BLUE },
@@ -17,55 +14,172 @@ const LOOK = {
 };
 
 export default function ThreeQuestionsSection() {
+  const prefersReduced = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [hoveredIndex, setHoveredIndex] = useState(null);
+
+  // Slow, calm progression across the three connected nodes
+  useEffect(() => {
+    if (prefersReduced) return;
+    const id = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % THREE_QUESTIONS.items.length);
+    }, 2600);
+    return () => clearInterval(id);
+  }, [prefersReduced]);
+
+  const currentIndex = hoveredIndex !== null ? hoveredIndex : activeIndex;
+
   return (
-    <section id="drie-vragen" aria-labelledby="three-questions-heading" className="bg-[#F7F4EF] py-24 text-[#171717] sm:py-32">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+    <section
+      id="drie-vragen"
+      aria-labelledby="three-questions-heading"
+      className="overflow-x-clip bg-[#F7F4EF] pt-14 pb-10 text-[#171717] md:pt-[80px] md:pb-12"
+    >
+      <div className="mx-auto max-w-[1320px] px-6 sm:px-8">
+        {/* Heading & Intro */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Eyebrow>{THREE_QUESTIONS.eyebrow}</Eyebrow>
-            <h2 id="three-questions-heading" className="mt-5 text-[clamp(34px,4.4vw,64px)] font-normal leading-[1.04] tracking-[-0.035em]">
+            <h2
+              id="three-questions-heading"
+              className="mt-4 text-[clamp(34px,4vw,56px)] font-normal leading-[1.04] tracking-[-0.035em]"
+            >
               <LineReveal as="span">{THREE_QUESTIONS.title}</LineReveal>
             </h2>
           </div>
-          <p className="text-[15px] leading-relaxed text-[#171717]/65 lg:col-span-4 lg:col-start-9">{THREE_QUESTIONS.closingNote}</p>
+          <p className="text-[15px] leading-relaxed text-[#171717]/65 lg:col-span-4 lg:col-start-9">
+            {THREE_QUESTIONS.closingNote}
+          </p>
         </div>
 
-        <StaggerContainer className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {THREE_QUESTIONS.items.map((item) => {
-            const look = LOOK[item.id] || LOOK["kan-het"];
-            return (
-              <StaggerItem key={item.id}>
-                <article className="group relative flex h-full min-h-[440px] flex-col overflow-hidden bg-[#EDEAE5] p-7 transition-colors duration-500 hover:bg-[#141414] sm:p-8">
-                  <div className="flex items-center justify-between text-[12px] font-semibold uppercase tracking-[0.14em] text-[#171717]/55 transition-colors duration-500 group-hover:text-[#F7F4EF]/55">
-                    <span>{item.index}</span>
-                    <span>{item.pillar}</span>
+        {/* Visual-led Connected Geometric System (Desktop) */}
+        <div className="relative mt-14 hidden md:block">
+          <div className="grid grid-cols-3 gap-10 lg:gap-14">
+            {THREE_QUESTIONS.items.map((item, idx) => {
+              const look = LOOK[item.id] || LOOK["kan-het"];
+              const isActive = currentIndex === idx;
+              const segmentFilled = currentIndex > idx;
+
+              return (
+                <div
+                  key={item.id}
+                  onMouseEnter={() => setHoveredIndex(idx)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                  onFocus={() => setHoveredIndex(idx)}
+                  onBlur={() => setHoveredIndex(null)}
+                  tabIndex={0}
+                  className="group relative flex flex-col items-start focus:outline-none"
+                >
+                  {/* Category label above node */}
+                  <div className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#171717]/55 transition-colors duration-500">
+                    <span className={isActive ? "text-[#171717]" : ""}>{item.index}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className={isActive ? "text-[#171717]" : ""}>{item.pillar}</span>
                   </div>
 
-                  {/* shape on a dot grid */}
-                  <div className="relative my-8 flex flex-1 items-center justify-center">
-                    <DotMatrix className="absolute inset-x-6 inset-y-2 text-[#171717]/15 transition-colors duration-500 group-hover:text-[#F7F4EF]/15" />
-                    <span className="relative transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-[20deg] group-hover:scale-125">
-                      <PillarShape kind={look.kind} colour={look.colour} className="h-24 w-24 sm:h-28 sm:w-28" />
+                  {/* Node row with thin editorial connecting line to next node */}
+                  <div className="relative mt-4 flex w-full items-center">
+                    <div className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#F7F4EF]">
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-0 rounded-full border transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isActive
+                            ? "scale-125 border-[#171717]/20 opacity-100"
+                            : "scale-95 border-transparent opacity-0"
+                        }`}
+                      />
+                      <span
+                        className={`relative transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isActive ? "scale-110 rotate-[8deg]" : "scale-100 rotate-0"
+                        }`}
+                      >
+                        <PillarShape kind={look.kind} colour={look.colour} className="h-12 w-12" />
+                      </span>
+                    </div>
+
+                    {idx < THREE_QUESTIONS.items.length - 1 && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none relative ml-2 h-[1px] flex-1 -mr-10 lg:-mr-14 bg-[#171717]/14"
+                      >
+                        <motion.div
+                          className="h-full origin-left bg-[#171717]/55"
+                          initial={false}
+                          animate={{ scaleX: segmentFilled ? 1 : 0 }}
+                          transition={
+                            prefersReduced
+                              ? { duration: 0 }
+                              : { duration: 1.0, ease: [0.22, 1, 0.36, 1] }
+                          }
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Question & short explanation near the node */}
+                  <h3
+                    className={`mt-7 text-[clamp(26px,2.5vw,38px)] font-normal uppercase leading-none tracking-[-0.03em] transition-colors duration-500 ${
+                      isActive ? "text-[#171717]" : "text-[#171717]/75"
+                    }`}
+                  >
+                    {item.question}
+                  </h3>
+                  <p className="mt-3 max-w-[340px] text-[14px] leading-relaxed text-[#171717]/68">
+                    {item.explanation}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Mobile Vertical Connected Nodes */}
+        <div className="relative mt-12 md:hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-6 bottom-6 left-6 w-[1px] bg-[#171717]/15"
+          />
+
+          <div className="space-y-12">
+            {THREE_QUESTIONS.items.map((item, idx) => {
+              const look = LOOK[item.id] || LOOK["kan-het"];
+              const isActive = currentIndex === idx;
+
+              return (
+                <div
+                  key={item.id}
+                  onClick={() => setActiveIndex(idx)}
+                  className="relative flex items-start gap-5"
+                >
+                  <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F7F4EF]">
+                    <span
+                      className={`transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isActive ? "scale-110 rotate-[8deg]" : "scale-100 rotate-0"
+                      }`}
+                    >
+                      <PillarShape kind={look.kind} colour={look.colour} className="h-10 w-10" />
                     </span>
                   </div>
 
-                  <h3 className="text-[clamp(30px,3vw,44px)] font-normal uppercase leading-none tracking-[-0.035em] transition-colors duration-500 group-hover:text-[#F7F4EF]">
-                    {item.question}
-                  </h3>
-                  <p className="mt-3 text-[14px] font-medium text-[#171717]/80 transition-colors duration-500 group-hover:text-[#F7F4EF]/85">{item.summary}</p>
-                  <p className="mt-3 text-[14px] leading-relaxed text-[#171717]/60 transition-colors duration-500 group-hover:text-[#F7F4EF]/60">
-                    {item.explanation}
-                  </p>
-                </article>
-              </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
+                  <div className="pt-0.5">
+                    <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#171717]/55">
+                      <span>{item.index}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{item.pillar}</span>
+                    </div>
+                    <h3 className="mt-2 text-[28px] font-normal uppercase leading-none tracking-[-0.03em] text-[#171717]">
+                      {item.question}
+                    </h3>
+                    <p className="mt-2.5 text-[14px] leading-relaxed text-[#171717]/68">
+                      {item.explanation}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
-        <p className="mt-10 inline-flex items-center gap-3 text-[14px] text-[#171717]/60">
-          <Asterisk className="h-4 w-4 text-[#C94B62]" />
-          Besturing · Architectuur · Cultuur
-        </p>
       </div>
     </section>
   );

@@ -6,79 +6,119 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
 import { PROBLEM_SECTION } from "@/data/towsonData";
-import { Asterisk, ArrowLink, PillButton } from "./DesignMarks";
+import { Asterisk, ArrowLink } from "./DesignMarks";
 
 const rand = (n) => Math.abs(Math.sin(n * 127.1 + 311.7) * 43758.5453) % 1;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const range = (v, a, b) => clamp((v - a) / (b - a));
-const ANIM_END = 0.55; // share of the pinned scroll used by the canvas animation
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => t * t * (3 - 2 * t);
+const ANIM_END = 0.6; // share of the pinned scroll used by the canvas animation
 
-// ball positions taken from the reference frames (0..1 of the screen)
-const BALLS = [[0.04, 0.58], [0.16, 0.07], [0.23, 0.76], [0.35, 0.58], [0.42, 0.43], [0.55, 0.45], [0.67, 0.58], [0.73, 0.13], [0.86, 0.33], [0.96, 0.4]];
+// Ball paths measured from the reference frames: x, then y at each moment in TIMES (0..1 of the screen)
+const TIMES = [6.0, 6.5, 7.0, 8.0, 8.75, 9.5, 10.0, 10.7];
+const BALLS = [
+  [0.04, [0.56, 0.62, 0.63, 0.43, 0.02, 0.18, 0.72, 1.35]],
+  [0.16, [-0.2, 0.1, 0.11, -0.06, 0.12, 0.42, 1.04, 1.5]],
+  [0.23, [0.8, 0.76, 0.78, 0.52, 0.21, 0.26, 0.44, 1.2]],
+  [0.35, [0.42, 0.6, 0.63, 0.52, 0.45, 0.24, 0.95, 1.4]],
+  [0.42, [0.42, 0.47, 0.45, 0.12, -0.1, 0.2, 0.8, 1.3]],
+  [0.55, [-0.15, 0.24, 0.4, 0.48, 0.45, 0.37, 0.44, 1.15]],
+  [0.67, [0.43, 0.6, 0.63, 0.51, 0.21, -0.02, 0.6, 1.4]],
+  [0.73, [-0.1, 0.23, 0.22, 0.23, 0.11, 0.19, 0.9, 1.35]],
+  [0.86, [0.17, 0.34, 0.38, 0.28, 0.02, 0.3, 1.1, 1.5]],
+];
 
-function draw(ctx, W, H, a) {
-  const u = Math.min(W, 1280) / 1280;
-  const square = Math.max(34, 80 * u);
+// Catmull-Rom through the keyframes, so a ball never stops dead at one
+function path(ys, t) {
+  let i = 0;
+  while (i < TIMES.length - 2 && t > TIMES[i + 1]) i++;
+  const u = range(t, TIMES[i], TIMES[i + 1]);
+  const p0 = ys[Math.max(0, i - 1)], p1 = ys[i], p2 = ys[i + 1], p3 = ys[Math.min(ys.length - 1, i + 2)];
+  return 0.5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u * u * u);
+}
+
+/** t = time in the reference video, 6 to 12 */
+function draw(ctx, W, H, t) {
+  const u = Math.max(0.45, Math.min(W, 1440) / 1280);
+  const side = 80 * u;
+  const r = 32 * u;
+  const grey = "#171717";
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, W, H);
 
-  // columns grow out of the middle until the whole screen is dark grey
+  // blocks stretch into columns, then the columns close up into one flat dark screen
   const cols = 16, cw = W / cols;
-  ctx.fillStyle = "#171717";
   for (let i = 0; i < cols; i++) {
-    const g = range(a, 0.2 + rand(i + 3) * 0.14, 0.5 + rand(i + 7) * 0.1);
-    if (!g) continue;
-    const mid = H * (0.3 + rand(i + 11) * 0.4);
-    const top = mid * (1 - g);
-    ctx.fillRect(i * cw, top, cw + 1, mid + (H - mid) * g - top);
+    const appear = ease(range(t, 6.1 + rand(i + 3) * 0.5, 6.6 + rand(i + 3) * 0.5));
+    if (!appear) continue;
+    const grow = ease(range(t, 7.5 + rand(i + 5) * 0.4, 9.0 + rand(i + 7) * 0.25));
+    const mid = H * (0.45 + rand(i + 11) * 0.35);
+    const top = lerp(mid - (side / 2) * appear, 0, grow);
+    const bottom = lerp(mid + (side / 2) * appear, H, grow);
+    ctx.fillStyle = grow > 0.98 ? grey : "#1b1b1b";
+    ctx.globalAlpha = appear;
+    ctx.fillRect(i * cw + lerp(cw * 0.1, 0, grow), top, lerp(cw * 0.8, cw + 1, grow), bottom - top);
+  }
+  ctx.globalAlpha = 1;
+
+  // tumbling squares drift up and to the left, then fade
+  const inT = ease(range(t, 9.3, 9.9)), outT = ease(range(t, 11.0, 11.9));
+  if (inT && outT < 1) {
+    for (let i = 0; i < 30; i++) {
+      const s = side * (0.45 + rand(i + 20) * 0.35);
+      const k = t - 9.3;
+      ctx.save();
+      ctx.globalAlpha = inT * (1 - outT);
+      ctx.translate(rand(i + 22) * W * 1.4 - k * W * 0.14, rand(i + 23) * H * 1.5 - k * H * (0.18 + rand(i + 24) * 0.1));
+      ctx.rotate(rand(i + 25) * 3 + k * (rand(i + 26) - 0.5) * 1.6);
+      ctx.fillStyle = "#222";
+      ctx.fillRect(-s / 2, -s / 2, s, s);
+      ctx.restore();
+    }
   }
 
-  // scattered squares: they appear, later tumble and fade
-  const tumble = range(a, 0.62, 1);
-  for (let i = 0; i < 34; i++) {
-    const s = square * (0.6 + rand(i + 20) * 0.5);
+  // the single white bar that flips past
+  const bar = range(t, 10.2, 11.1);
+  if (bar > 0 && bar < 1) {
     ctx.save();
-    ctx.globalAlpha = range(a, rand(i + 21) * 0.25, rand(i + 21) * 0.25 + 0.08) * (1 - range(a, 0.8, 0.98));
-    ctx.translate(rand(i + 22) * W, rand(i + 23) * H + (a * 0.25 + tumble * 0.3) * H * (rand(i + 24) - 0.3));
-    ctx.rotate(tumble * (rand(i + 25) - 0.5) * 3);
-    ctx.fillStyle = "#222";
-    ctx.fillRect(-s / 2, -s / 2, s, s);
+    ctx.translate(lerp(0.8, 0.4, bar) * W, lerp(0.25, 1.15, bar * bar) * H);
+    ctx.rotate(-0.9 + bar * 2.4);
+    ctx.fillStyle = "#F7F4EF";
+    ctx.fillRect(-side * 0.4, -side * 0.22, side * 0.8, side * 0.44);
     ctx.restore();
   }
 
-  // white balls, each with a grey block under it
-  const r = Math.max(13, 32 * u);
-  BALLS.forEach(([bx, by], i) => {
-    const bob = Math.sin(a * 22 + i * 1.7) * 0.06;
-    const rise = range(a, 0.3, 0.6);
-    const drop = range(a, 0.6 + rand(i + 40) * 0.07, 0.82 + rand(i + 41) * 0.07);
-    const x = bx * W;
-    let y = (by * (1 - rise) + (0.08 + rand(i + 42) * 0.22) * rise + bob) * H;
-    y += drop * drop * (H * 1.1);
-    ctx.fillStyle = "rgba(247,244,239,0.1)";
-    ctx.globalAlpha = 1 - range(a, 0.4, 0.6);
+  BALLS.forEach(([bx, ys], i) => {
+    const pop = ease(range(t, 6.0 + i * 0.03, 6.35 + i * 0.03));
+    const x = bx * W, y = path(ys, t) * H;
+    ctx.globalAlpha = pop * (1 - range(t, 7.6, 8.4));
+    ctx.fillStyle = "#222";
     ctx.fillRect(x - r, y, r * 2, r * 2);
     ctx.globalAlpha = 1;
     ctx.fillStyle = "#F7F4EF";
     ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.arc(x, y, r * pop, 0, Math.PI * 2);
     ctx.fill();
   });
 }
 
-export default function ProblemSection({ onOpenContact }) {
+export default function ProblemSection() {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
   const still = useReducedMotion();
   const [started, setStarted] = useState(false);
   const [covering, setCovering] = useState(false);
-  const [active, setActive] = useState(0);
-  const points = PROBLEM_SECTION.points;
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
 
-  const render = (p) => {
+  // the spring turns wheel steps into one continuous motion
+  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.4, restDelta: 0.0001 });
+
+  const render = () => {
+    const p = smooth.get();
+    const raw = scrollYProgress.get();
     const c = canvasRef.current;
     if (!c) return;
     const { width, height } = c.getBoundingClientRect();
@@ -89,17 +129,17 @@ export default function ProblemSection({ onOpenContact }) {
     }
     const ctx = c.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    draw(ctx, width, height, clamp(p / ANIM_END));
-    c.style.opacity = p >= ANIM_END ? 0 : 1;
-    setActive(Math.round(clamp((p - 0.78) / 0.2) * (points.length - 1)));
-    setStarted(p > 0); // hard cut from the shapes screen, no scrolling seam
-    setCovering(p > 0 && p < ANIM_END); // hide the navbar while the animation runs
+    draw(ctx, width, height, 6 + clamp(p / ANIM_END) * 6);
+    c.style.opacity = 1 - range(p, ANIM_END - 0.01, ANIM_END + 0.02);
+    setStarted(raw > 0); // hard cut from the shapes screen, no scrolling seam
+    setCovering(raw > 0 && p < ANIM_END); // hide the navbar while the animation runs
   };
-  useMotionValueEvent(scrollYProgress, "change", (p) => !still && render(p));
+  useMotionValueEvent(smooth, "change", () => !still && render());
+  useMotionValueEvent(scrollYProgress, "change", () => !still && render());
 
   useEffect(() => {
     if (still) return;
-    const onResize = () => render(scrollYProgress.get());
+    const onResize = () => render();
     onResize();
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -107,29 +147,22 @@ export default function ProblemSection({ onOpenContact }) {
 
   // pure fade, one after another, driven by scroll
   const useFade = (from) => {
-    const opacity = useTransform(scrollYProgress, (v) => range(v, from, from + 0.05));
+    const opacity = useTransform(smooth, (v) => ease(range(v, from, from + 0.07)));
     return still ? undefined : { opacity };
   };
-  const link = useFade(0.56), deco = useFade(0.57), line1 = useFade(0.58), line2 = useFade(0.61), line3 = useFade(0.64);
-  const intro = useFade(0.67), numbers = useFade(0.7), bottom = useFade(0.72);
-  const drift = useTransform(scrollYProgress, [0.55, 1], [30, -30]);
-
-  // clicking a number scrolls to that point
-  const goTo = (i) => {
-    if (still) return setActive(i);
-    const el = sectionRef.current;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + (el.offsetHeight - window.innerHeight) * (0.78 + (i / (points.length - 1)) * 0.2), behavior: "smooth" });
-  };
+  const line1 = useFade(0.61), line2 = useFade(0.64), line3 = useFade(0.67);
+  const deco = useFade(0.63), intro = useFade(0.7), link = useFade(0.72);
+  const decoX = useTransform(smooth, [0.63, 0.75], [-60, 0]);
+  const drift = useTransform(smooth, [0.6, 1], [30, -30]);
 
   return (
-    <section ref={sectionRef} aria-labelledby="problem-heading" className={`relative text-[#F7F4EF] ${still ? "bg-[#171717]" : ""} ${still ? "" : "-mt-[100svh] h-[550vh]"}`}>
+    <section ref={sectionRef} aria-labelledby="problem-heading" className={`relative text-[#F7F4EF] ${still ? "bg-[#171717]" : ""} ${still ? "" : "-mt-[100svh] h-[650vh]"}`}>
       <div className={`${still ? "relative min-h-svh" : "sticky top-0 h-svh"} overflow-hidden bg-[#171717] ${covering ? "z-50" : "z-10"} ${still || started ? "" : "invisible"}`}>
         {!still && <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />}
 
-        {/* dots and bars down the left side */}
-        <motion.div style={deco} aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block">
-          {[["1%", "20%"], ["9%", "27%"], ["2%", "40%"], ["12%", "56%"], ["9%", "82%"], ["3%", "72%"]].map(([left, top], i) => (
+        {/* dots and bars down the left side, aligned with lines 1, 2, 3 and description */}
+        <motion.div style={still ? undefined : { ...deco, x: decoX }} aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block">
+          {[["2%", "29%"], ["8%", "43%"], ["3%", "57%"], ["9%", "72%"], ["4%", "80%"]].map(([left, top], i) => (
             <motion.span key={i} className="absolute flex items-center" style={{ left, top, y: still || i % 2 ? 0 : drift }}>
               <span className="-mr-4 h-7 w-16 bg-[#F7F4EF]/[0.05]" />
               <span className="h-7 w-7 rounded-full bg-[#F7F4EF]" />
@@ -137,9 +170,9 @@ export default function ProblemSection({ onOpenContact }) {
           ))}
         </motion.div>
 
-        <div className="relative mx-auto flex h-full max-w-[1000px] flex-col justify-center px-5 pt-16 sm:px-8">
-          <h2 id="problem-heading" className="text-[clamp(30px,4.6vw,66px)] font-normal leading-[1.18] tracking-[-0.03em]">
-            <motion.span style={line1} className="flex items-center gap-[0.25em] sm:pl-20">
+        <div className="relative mx-auto flex h-full max-w-[1220px] flex-col justify-center px-5 pt-16 sm:px-8 lg:pl-24">
+          <h2 id="problem-heading" className="text-[clamp(36px,5.6vw,84px)] font-normal leading-[1.12] tracking-[-0.03em]">
+            <motion.span style={line1} className="flex items-center gap-[0.25em] sm:pl-16">
               <Asterisk className="h-[0.7em] w-[0.7em] shrink-0 text-[#C94B62]" />
               {PROBLEM_SECTION.title}
             </motion.span>
@@ -147,27 +180,11 @@ export default function ProblemSection({ onOpenContact }) {
             <motion.span style={line3} className="block text-right">niet altijd.</motion.span>
           </h2>
 
-          <motion.div style={intro} className="ml-auto mt-4 max-w-[360px]">
-            <p className="text-[13px] leading-relaxed text-[#F7F4EF]/65">{PROBLEM_SECTION.intro}</p>
+          <motion.div style={intro} className="ml-auto mt-6 max-w-[390px]">
+            <p className="text-[15px] leading-relaxed text-[#F7F4EF]/75 sm:text-[16px]">{PROBLEM_SECTION.intro}</p>
           </motion.div>
-          <motion.div style={link} className="ml-auto mt-3 w-full max-w-[360px]">
+          <motion.div style={link} className="ml-auto mt-4 w-full max-w-[390px]">
             <ArrowLink href="#wat-we-doen" dark>Onze diensten</ArrowLink>
-          </motion.div>
-
-          <motion.div style={numbers} className="mt-8 flex justify-center gap-3">
-            {points.map((p, i) => (
-              <button key={p.number} type="button" onClick={() => goTo(i)} aria-label={p.title} aria-pressed={i === active}
-                className={`h-8 w-8 cursor-pointer rounded-full text-[12px] ${i === active ? "bg-[#C94B62] text-white" : "text-[#F7F4EF]/40"}`}>
-                {i + 1}
-              </button>
-            ))}
-          </motion.div>
-          <motion.div style={bottom} className="mt-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center sm:pl-16">
-            <p className="min-h-[84px] max-w-[460px] text-[14px] leading-relaxed text-[#F7F4EF]/65">
-              <strong className="block font-medium text-[#F7F4EF]">{points[active].title}</strong>
-              {points[active].description}
-            </p>
-            <PillButton onClick={() => onOpenContact?.("algemeen")}>Boek een gesprek</PillButton>
           </motion.div>
         </div>
       </div>

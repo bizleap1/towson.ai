@@ -23,7 +23,7 @@ export default function ApproachSection() {
   });
 
   return (
-    <section id="onze-aanpak" ref={ref} aria-labelledby="approach-heading" className="relative overflow-hidden bg-[#141414] py-24 text-[#F7F4EF] sm:py-32">
+    <section id="onze-aanpak" ref={ref} aria-labelledby="approach-heading" className="relative flex min-h-svh flex-col justify-center overflow-hidden bg-[#141414] py-14 text-[#F7F4EF] sm:py-16">
       <DotMatrix className="pointer-events-none absolute right-0 top-0 h-56 w-72 text-[#F7F4EF]/10" />
       <div className="relative mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">

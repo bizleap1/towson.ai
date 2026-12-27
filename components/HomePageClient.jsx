@@ -6,8 +6,6 @@ import HeroSection from "./HeroSection";
 import ShapeIntroSection from "./ShapeIntroSection";
 import ProblemSection from "./ProblemSection";
 import ThreeQuestionsSection from "./ThreeQuestionsSection";
-import ServicesSection from "./ServicesSection";
-import ApproachSection from "./ApproachSection";
 import TeamSection from "./TeamSection";
 import KnowledgeSection from "./KnowledgeSection";
 import TrainingSection from "./TrainingSection";
@@ -40,9 +38,7 @@ export default function HomePageClient() {
           <ShapeIntroSection />
           <ProblemSection onOpenContact={handleOpenContact} />
         </HeroSection>
-        <ServicesSection onOpenContact={handleOpenContact} />
         <ThreeQuestionsSection />
-        <ApproachSection />
         <TeamSection onOpenContact={handleOpenContact} />
         <KnowledgeSection />
         <TrainingSection onOpenContact={handleOpenContact} />

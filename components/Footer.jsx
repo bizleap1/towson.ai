@@ -5,9 +5,14 @@ import { PillarShape, PILLAR_COLOURS, PILLAR_KINDS } from "./DesignMarks";
 
 export default function Footer({ onOpenContact }) {
   return (
-    <footer className="bg-[#141414] text-[#F7F4EF]">
-      <div className="mx-auto max-w-[1320px] px-5 pb-10 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 border-t border-[#F7F4EF]/15 pt-16 lg:grid-cols-12">
+    <footer className="relative bg-[#0B0B0B] text-[#F7F4EF]">
+      {/* Subtle muted-crimson gradient divider separating contact CTA and footer */}
+      <div
+        aria-hidden="true"
+        className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#C94B62]/45 to-transparent"
+      />
+      <div className="mx-auto max-w-[1320px] px-5 pt-12 pb-8 sm:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             {/* Unmodified logo on an ivory chip, so its colours stay exact */}
             <a href="#home" aria-label="Towson.AI Home" className="inline-block rounded-full bg-[#F7F4EF] px-4 py-2">
@@ -45,7 +50,7 @@ export default function Footer({ onOpenContact }) {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-5 border-t border-[#F7F4EF]/15 pt-8 text-[12px] text-[#F7F4EF]/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-[#F7F4EF]/12 pt-6 text-[12px] text-[#F7F4EF]/50 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5" aria-hidden="true">
               {PILLAR_KINDS.map((k, i) => (

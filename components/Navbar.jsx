@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/data/towsonData";
@@ -9,9 +9,25 @@ import { PillButton } from "./DesignMarks";
 export default function Navbar({ onOpenContact }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 18);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 18);
+
+      if (y <= 18) {
+        setHidden(false);
+      } else if (y < lastScrollY.current) {
+        // Show immediately when changing scroll direction from down to up
+        setHidden(false);
+      } else if (y > lastScrollY.current + 6 && y > 72) {
+        setHidden(true);
+      }
+
+      lastScrollY.current = y;
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -34,7 +50,9 @@ export default function Navbar({ onOpenContact }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-[background-color,border-color] duration-300 border-b ${
+      className={`sticky top-0 z-50 transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform border-b ${
+        hidden && !mobileOpen ? "-translate-y-full" : "translate-y-0"
+      } ${
         scrolled || mobileOpen ? "bg-[#F7F4EF]/90 backdrop-blur-md border-[#171717]/10" : "bg-transparent border-transparent"
       }`}
     >

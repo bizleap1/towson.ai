@@ -9,7 +9,7 @@ import { Asterisk, ArrowLink, PillButton } from "./DesignMarks";
 import { LineReveal } from "./MotionPrimitives";
 
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
-const FIELD = "w-full border-b border-[#F7F4EF]/20 bg-transparent py-3 text-[14px] placeholder:text-[#F7F4EF]/50 focus:border-[#C94B62] focus:outline-none";
+const FIELD = "w-full border-b border-[#F7F4EF]/20 bg-transparent py-2.5 text-[14px] placeholder:text-[#F7F4EF]/50 focus:border-[#C94B62] focus:outline-none";
 const LABEL = "text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C94B62]";
 const linkedIn = FOOTER_DATA.columns.flatMap((c) => c.links).find((l) => l.label === "LinkedIn");
 
@@ -37,10 +37,10 @@ export default function FinalCtaSection() {
   }
 
   return (
-    <section ref={sectionRef} id="contact" aria-labelledby="final-cta-heading" className="relative overflow-hidden bg-[#141414] py-24 text-[#F7F4EF] sm:py-32">
-      <motion.div aria-hidden="true" style={still ? undefined : { scale, opacity, originX: 0, originY: 0 }} className="halftone pointer-events-none absolute left-0 top-0 h-[640px] w-[620px]" />
-      <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 gap-14 px-5 sm:px-8 lg:grid-cols-2">
-        <div className="flex flex-col justify-between gap-12">
+    <section ref={sectionRef} id="contact" aria-labelledby="final-cta-heading" className="relative overflow-hidden bg-[#141414] py-14 text-[#F7F4EF] sm:py-16">
+      <motion.div aria-hidden="true" style={still ? undefined : { scale, opacity, originX: 0, originY: 0 }} className="halftone pointer-events-none absolute left-0 top-0 h-[520px] w-[520px]" />
+      <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:items-start">
+        <div className="flex flex-col justify-start">
           <h2 id="final-cta-heading" className="text-[clamp(38px,4.8vw,72px)] font-normal uppercase leading-[1.04] tracking-[-0.04em]">
             <span className="sr-only">{FINAL_CTA.title}</span>
             <span aria-hidden="true">
@@ -50,16 +50,11 @@ export default function FinalCtaSection() {
               <LineReveal as="span" delay={0.1} className="block">te bespreken?</LineReveal>
             </span>
           </h2>
-          <div aria-hidden="true" className="flex gap-3 text-[11px]">
-            {["01", "02", "03"].map((n, i) => (
-              <span key={n} className={`grid h-8 w-8 place-items-center rounded-full border ${i ? "border-[#F7F4EF]/30" : "border-[#C94B62] text-[#C94B62]"}`}>{n}</span>
-            ))}
-          </div>
         </div>
 
-        <div className="lg:pt-24">
+        <div className="lg:pt-1">
           <p className="max-w-[440px] text-[15px] leading-relaxed text-[#F7F4EF]/70">{FINAL_CTA.subtitle}</p>
-          <div className="mt-8 grid grid-cols-2 gap-6">
+          <div className="mt-5 grid grid-cols-2 gap-6">
             <div>
               <p className={LABEL}>Contact</p>
               <div className="mt-2 flex flex-col items-start gap-2">
@@ -69,14 +64,14 @@ export default function FinalCtaSection() {
             </div>
             <div>
               <p className={LABEL}>Locatie</p>
-              <p className="mt-2 text-[18px]">Towson, Vianen</p>
+              <p className="mt-2 text-[17px]">Towson, Vianen</p>
             </div>
           </div>
-          <form onSubmit={send} className="mt-8">
+          <form onSubmit={send} className="mt-5">
             <input name="naam" required aria-label="Naam" placeholder="Wat is je naam?" className={FIELD} />
             <input name="email" type="email" required aria-label="E-mail" placeholder="Je e-mailadres" className={FIELD} />
-            <textarea name="bericht" required rows={3} aria-label="Bericht" placeholder="Een paar woorden over je vraag" className={FIELD} />
-            <div className="mt-6 flex flex-col items-end gap-3">
+            <textarea name="bericht" required rows={2} aria-label="Bericht" placeholder="Een paar woorden over je vraag" className={FIELD} />
+            <div className="mt-5 flex flex-col items-end gap-2">
               <PillButton type="submit">Verstuur aanvraag</PillButton>
               <p role="status" className="text-right text-[13px] text-[#F7F4EF]/65">{status}</p>
             </div>

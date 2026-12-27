@@ -42,7 +42,7 @@ export default function HeroSection({ onOpenContact, children }) {
           playsInline
           preload="auto"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center lg:hidden"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center max-sm:top-auto max-sm:-left-[22.5%] max-sm:aspect-[9/16] max-sm:h-auto max-sm:w-[145%] max-sm:max-w-none max-sm:translate-y-[calc(15%_-_max(24px,(100svh_-_640px)*0.45))] max-sm:[mask-image:linear-gradient(to_bottom,transparent_55%,black_61%,black_79%,transparent_85%)] lg:hidden"
         >
           <source src="/videos/towson-hero-mobile.mp4" type="video/mp4" />
         </video>
@@ -55,7 +55,7 @@ export default function HeroSection({ onOpenContact, children }) {
                 AI-TRANSFORMATIE
               </p>
 
-              <h1 className="mt-3.5 text-[clamp(34px,3.8vw,58px)] font-semibold leading-[1.05] tracking-[-0.03em] text-[#171717]">
+              <h1 className="mt-3.5 text-[clamp(34px,3.8vw,58px)] font-normal uppercase leading-[1.02] tracking-[-0.04em] text-[#171717]">
                 <span className="block">AI die past bij je organisatie.</span>
                 <span className="block text-[#C94B62]">En werkt in de praktijk.</span>
               </h1>
@@ -83,7 +83,7 @@ export default function HeroSection({ onOpenContact, children }) {
               AI-TRANSFORMATIE
             </p>
 
-            <h1 className="mt-3 text-[clamp(28px,7.4vw,40px)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#171717]">
+            <h1 className="mt-3 text-[clamp(28px,7.4vw,40px)] font-normal uppercase leading-[1.02] tracking-[-0.04em] text-[#171717]">
               <span className="block">AI die past bij je organisatie.</span>
               <span className="block text-[#C94B62]">En werkt in de praktijk.</span>
             </h1>
