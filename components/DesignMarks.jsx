@@ -56,7 +56,7 @@ export function PillButton({ children, onClick, href, variant = "rose", classNam
       {children}
     </a>
   ) : (
-    <button type="button" onClick={onClick} className={cls} {...rest}>
+    <button type={rest.type || "button"} onClick={onClick} className={cls} {...rest}>
       {children}
     </button>
   );

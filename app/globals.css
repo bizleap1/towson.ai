@@ -45,6 +45,15 @@ body {
   mask-image: radial-gradient(circle at 0% 0%, black 0%, rgba(0, 0, 0, 0.55) 30%, transparent 62%);
 }
 
+.halftone-pulse {
+  animation: halftone-pulse 4s ease-in-out infinite;
+  transform-origin: 0 0;
+}
+@keyframes halftone-pulse {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50% { opacity: 0.85; transform: scale(1.1); }
+}
+
 /* Big outline titles for inactive items (reference "HEALTHCARE") */
 .text-outline {
   color: transparent;

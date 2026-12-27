@@ -1,133 +1,57 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1];
 
-/**
- * Line-by-line / text-mask reveal for headings and key phrases.
- */
-export function LineReveal({
-  children,
-  delay = 0,
-  className = "",
-  as = "div",
-  immediate = false,
-}) {
-  const prefersReduced = useReducedMotion();
+/** 0..1 while the element travels from the bottom of the screen up into view. */
+function useScrub(delay = 0) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 98%", "start 68%"] });
+  const p = useTransform(scrollYProgress, (v) => {
+    const d = Math.min(delay, 0.5);
+    return Math.min(1, Math.max(0, (v - d) / (1 - d)));
+  });
+  return [ref, p];
+}
+
+export function LineReveal({ children, delay = 0, className = "", as = "div" }) {
+  const still = useReducedMotion();
+  const [ref, p] = useScrub(delay);
+  const y = useTransform(p, [0, 1], ["105%", "0%"]);
   const Tag = motion[as] || motion.div;
-
-  if (prefersReduced) {
-    const PlainTag = as;
-    return <PlainTag className={className}>{children}</PlainTag>;
-  }
-
   return (
-    <span className="block overflow-hidden">
-      <Tag
-        initial={{ y: "105%", opacity: 0 }}
-        {...(immediate
-          ? { animate: { y: "0%", opacity: 1 } }
-          : {
-              whileInView: { y: "0%", opacity: 1 },
-              viewport: { once: true, amount: "some" },
-            })}
-        transition={{
-          duration: 0.65,
-          delay,
-          ease: EDITORIAL_EASE,
-        }}
-        className={className}
-      >
-        {children}
-      </Tag>
+    <span ref={ref} className="block overflow-hidden">
+      <Tag style={still ? undefined : { y, opacity: p }} className={className}>{children}</Tag>
     </span>
   );
 }
 
-/**
- * Staggered container for section entrances.
- */
-export function StaggerContainer({
-  children,
-  className = "",
-  stagger = 0.09,
-  delayChildren = 0.05,
-}) {
-  const prefersReduced = useReducedMotion();
-
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: "some" }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: stagger,
-            delayChildren,
-          },
-        },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+export function StaggerContainer({ children, className = "" }) {
+  return <div className={className}>{children}</div>;
 }
 
-/**
- * Individual staggered item.
- */
 export function StaggerItem({ children, className = "" }) {
-  const prefersReduced = useReducedMotion();
-
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
+  const still = useReducedMotion();
+  const [ref, p] = useScrub();
+  const y = useTransform(p, [0, 1], [28, 0]);
   return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 18 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.55, ease: EDITORIAL_EASE },
-        },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={className}>
+      <motion.div style={still ? undefined : { y, opacity: p }} className="h-full">{children}</motion.div>
+    </div>
   );
 }
 
-/**
- * Clip-path reveal for editorial images and portraits.
- */
 export function ImageClipReveal({ children, className = "", delay = 0 }) {
-  const prefersReduced = useReducedMotion();
-
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
+  const still = useReducedMotion();
+  const [ref, p] = useScrub(delay);
+  const clipPath = useTransform(p, [0, 1], ["inset(8% 0% 8% 0%)", "inset(0% 0% 0% 0%)"]);
+  const opacity = useTransform(p, (v) => 0.3 + v * 0.7);
   return (
-    <motion.div
-      initial={{ clipPath: "inset(8% 0% 8% 0%)", opacity: 0.4 }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.75, delay, ease: EDITORIAL_EASE }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={className}>
+      <motion.div style={still ? undefined : { clipPath, opacity }}>{children}</motion.div>
+    </div>
   );
 }
 

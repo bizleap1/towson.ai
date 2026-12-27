@@ -1,0 +1,26 @@
+/* [project]/app/instrumentsans_74594b90.module.css [app-client] (css) */
+@font-face {
+  font-family: instrumentSans;
+  src: url("../media/instrument_sans_latin-s.p.c68a79fb.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+}
+
+@font-face {
+  font-family: instrumentSans Fallback;
+  src: local(Arial);
+  ascent-override: 93.97%;
+  descent-override: 24.22%;
+  line-gap-override: 0.0%;
+  size-adjust: 103.22%;
+}
+
+.instrumentsans_74594b90-module__DzKuza__className {
+  font-family: instrumentSans, instrumentSans Fallback;
+}
+
+.instrumentsans_74594b90-module__DzKuza__variable {
+  --font-instrument-sans: "instrumentSans", "instrumentSans Fallback";
+}
+
+/*# sourceMappingURL=app_instrumentsans_74594b90_module_css_bad6b30c._.single.css.map*/

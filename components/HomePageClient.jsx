@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Navbar from "./Navbar";
 import HeroSection from "./HeroSection";
+import ShapeIntroSection from "./ShapeIntroSection";
 import ProblemSection from "./ProblemSection";
 import ThreeQuestionsSection from "./ThreeQuestionsSection";
 import ServicesSection from "./ServicesSection";
@@ -36,10 +37,11 @@ export default function HomePageClient() {
 
       <main id="main-content" className="flex-1">
         <HeroSection onOpenContact={handleOpenContact}>
-          <ProblemSection />
+          <ShapeIntroSection />
+          <ProblemSection onOpenContact={handleOpenContact} />
         </HeroSection>
-        <ThreeQuestionsSection />
         <ServicesSection onOpenContact={handleOpenContact} />
+        <ThreeQuestionsSection />
         <ApproachSection />
         <TeamSection onOpenContact={handleOpenContact} />
         <KnowledgeSection />

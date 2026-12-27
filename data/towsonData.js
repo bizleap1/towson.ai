@@ -92,40 +92,23 @@ export const THREE_QUESTIONS = {
   ],
 };
 
+export const SHAPE_INTRO = {
+  tag: "AI implementatie die werkt voor jouw organisatie",
+  first: "Werk",
+  second: "slimmer",
+  third: "met AI",
+  text: "Ons doel is organisaties te begeleiden in hun digitale transformatie binnen de 4e industriële revolutie.",
+  cta: "Bekijk AI SmartStart",
+};
+
 export const SERVICES_SECTION = {
-  eyebrow: "WAT TOWSON DOET",
-  title: "Van een goede vraag naar een werkbare stap.",
-  footerNote:
-    "We spreken vooraf helder af wat Towson, jullie organisatie en eventuele partners doen.",
+  title: "Ontdek AI SmartStart",
+  intro: "Van strategie tot en met implementatie: we maken AI begrijpelijk, toepasbaar en direct waardevol.",
   items: [
-    {
-      number: "01",
-      title: "Richting kiezen",
-      description:
-        "Ambities vertalen naar concrete mogelijkheden. Samen wegen we waarde, haalbaarheid en risico’s af voordat er geïnvesteerd wordt.",
-      focus: "Strategie & keuzes",
-    },
-    {
-      number: "02",
-      title: "Verantwoord organiseren",
-      description:
-        "Werkbare afspraken over eigenaarschap, besluitvorming, gegevensgebruik en menselijke controle. Zodat governance het werk ondersteunt.",
-      focus: "Besturing & EU AI Act",
-    },
-    {
-      number: "03",
-      title: "Van idee naar praktijk",
-      description:
-        "Een afgebakende toepassing beproeven. Vooraf bepalen wat je wilt leren, achteraf bewust kiezen hoe je verdergaat.",
-      focus: "Architectuur & beproeving",
-    },
-    {
-      number: "04",
-      title: "Mensen meenemen",
-      description:
-        "Training, coaching en begeleiding voor bewust AI-gebruik. Samen met medewerkers en leidinggevenden in de dagelijkse praktijk.",
-      focus: "Adoptie & vaardigheden",
-    },
+    { title: "AI Start", side: "Slim starten met AI", description: "Een duidelijke strategie en direct zicht op kansen voor groei en innovatie met AI.", href: "https://towson.ai/ai-smartstart/", image: "/images/kenniscentrum/kennisbank.png", thumb: "/images/kenniscentrum/blog.png" },
+    { title: "AI Ready", side: "Van plan naar praktijk", description: "De hele organisatie klaar voor verantwoorde en schaalbare AI-toepassingen.", href: "https://towson.ai/ai-ready/", image: "/images/kenniscentrum/webinar.png", thumb: "/images/contact-bg.png" },
+    { title: "AI Accelerator", side: "Je eerste AI-MVP", description: "Realiseer binnen een paar weken je eerste AI-MVP, snel en zorgvuldig.", href: "https://towson.ai/ai-realisatie-accelerator/", image: "/images/contact-bg.png", thumb: "/images/kenniscentrum/webinar.png" },
+    { title: "Ethisch advies", side: "Verantwoorde keuzes", description: "Wij helpen je AI veilig, eerlijk en toekomstgericht in te zetten.", href: "https://towson.ai/ethisch-advies/", image: "/images/kenniscentrum/blog.png", thumb: "/images/kenniscentrum/kennisbank.png" },
   ],
 };
 
