@@ -2,10 +2,10 @@ import localFont from "next/font/local";
 import { MotionConfig } from "framer-motion";
 import "./globals.css";
 
-// Instrument Sans, self-hosted (same typeface as the Aiveeno site)
-const manrope = localFont({
+// Instrument Sans, self-hosted
+const instrumentSans = localFont({
   src: "./fonts/instrument-sans-latin.woff2",
-  variable: "--font-manrope",
+  variable: "--font-instrument-sans",
   display: "swap",
   weight: "400 700",
 });
@@ -34,7 +34,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="nl" className={manrope.variable}>
+    <html lang="nl" className={instrumentSans.variable}>
       <body className="min-h-screen bg-[#F7F4EF] text-[#171717] antialiased">
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </body>

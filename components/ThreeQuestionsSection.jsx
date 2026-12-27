@@ -1,121 +1,70 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Plus, Minus } from "lucide-react";
+/**
+ * Three questions as three tall cards. Each card carries one flat shape on a dot grid;
+ * on hover the card turns dark and the shape grows, like the reference's playful shape language.
+ */
+
 import { THREE_QUESTIONS } from "@/data/towsonData";
+import { Asterisk, Eyebrow, PillarShape, DotMatrix, AMBER, BLUE, ROSE } from "./DesignMarks";
 import { LineReveal, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
-const EASE = [0.22, 1, 0.36, 1];
+// Kan het? = architectuur (tile), Mag het? = besturing (diamond), Willen we het? = cultuur (circle)
+const LOOK = {
+  "kan-het": { kind: "tile", colour: AMBER },
+  "mag-het": { kind: "diamond", colour: BLUE },
+  "willen-we-het": { kind: "circle", colour: ROSE },
+};
 
 export default function ThreeQuestionsSection() {
-  const [activeId, setActiveId] = useState("kan-het");
-  const prefersReduced = useReducedMotion();
-
-  const toggleItem = (id) => {
-    setActiveId((current) => (current === id ? null : id));
-  };
-
   return (
-    <section
-      id="drie-vragen"
-      aria-labelledby="three-questions-heading"
-      className="bg-[#F1DEE2] py-20 sm:py-28 lg:py-32 border-y border-[#171717]/12"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C94B62]">
-            {THREE_QUESTIONS.eyebrow}
-          </p>
-          <h2
-            id="three-questions-heading"
-            className="mt-4 text-3xl font-bold tracking-[-0.02em] text-[#171717] sm:text-4xl lg:text-5xl lg:leading-[1.12]"
-          >
-            <LineReveal as="span">{THREE_QUESTIONS.title}</LineReveal>
-          </h2>
+    <section id="drie-vragen" aria-labelledby="three-questions-heading" className="bg-[#F7F4EF] py-24 text-[#171717] sm:py-32">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <Eyebrow>{THREE_QUESTIONS.eyebrow}</Eyebrow>
+            <h2 id="three-questions-heading" className="mt-5 text-[clamp(34px,4.4vw,64px)] font-normal leading-[1.04] tracking-[-0.035em]">
+              <LineReveal as="span">{THREE_QUESTIONS.title}</LineReveal>
+            </h2>
+          </div>
+          <p className="text-[15px] leading-relaxed text-[#171717]/65 lg:col-span-4 lg:col-start-9">{THREE_QUESTIONS.closingNote}</p>
         </div>
 
-        <StaggerContainer className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <StaggerContainer className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
           {THREE_QUESTIONS.items.map((item) => {
-            const isOpen = activeId === item.id;
-
+            const look = LOOK[item.id] || LOOK["kan-het"];
             return (
               <StaggerItem key={item.id}>
-                <div
-                  onMouseEnter={() => setActiveId(item.id)}
-                  className={`group h-full rounded-sm border transition-colors duration-300 ${
-                    isOpen
-                      ? "border-[#C94B62] bg-[#F7F4EF]"
-                      : "border-[#171717]/16 bg-[#F7F4EF]/75 hover:border-[#171717]/40"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleItem(item.id)}
-                    aria-expanded={isOpen}
-                    aria-controls={`question-panel-${item.id}`}
-                    className="flex w-full flex-col justify-between p-6 sm:p-8 text-left cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between w-full">
-                      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C94B62]">
-                        {item.index} · {item.pillar}
-                      </span>
-                      <span
-                        className={`inline-flex h-8 w-8 items-center justify-center rounded-sm border transition-colors ${
-                          isOpen
-                            ? "border-[#C94B62] bg-[#C94B62] text-[#F7F4EF]"
-                            : "border-[#171717]/20 text-[#171717]"
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {isOpen ? (
-                          <Minus className="h-4 w-4" />
-                        ) : (
-                          <Plus className="h-4 w-4" />
-                        )}
-                      </span>
-                    </div>
+                <article className="group relative flex h-full min-h-[440px] flex-col overflow-hidden bg-[#EDEAE5] p-7 transition-colors duration-500 hover:bg-[#141414] sm:p-8">
+                  <div className="flex items-center justify-between text-[12px] font-semibold uppercase tracking-[0.14em] text-[#171717]/55 transition-colors duration-500 group-hover:text-[#F7F4EF]/55">
+                    <span>{item.index}</span>
+                    <span>{item.pillar}</span>
+                  </div>
 
-                    <h3 className="mt-6 text-3xl font-bold tracking-[-0.02em] text-[#171717] sm:text-4xl">
-                      {item.question}
-                    </h3>
-                    <p className="mt-2 text-sm font-medium text-[#171717]/70">
-                      {item.summary}
-                    </p>
+                  {/* shape on a dot grid */}
+                  <div className="relative my-8 flex flex-1 items-center justify-center">
+                    <DotMatrix className="absolute inset-x-6 inset-y-2 text-[#171717]/15 transition-colors duration-500 group-hover:text-[#F7F4EF]/15" />
+                    <span className="relative transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-[20deg] group-hover:scale-125">
+                      <PillarShape kind={look.kind} colour={look.colour} className="h-24 w-24 sm:h-28 sm:w-28" />
+                    </span>
+                  </div>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          id={`question-panel-${item.id}`}
-                          initial={
-                            prefersReduced
-                              ? { opacity: 1 }
-                              : { opacity: 0, height: 0, marginTop: 0 }
-                          }
-                          animate={{ opacity: 1, height: "auto", marginTop: 20 }}
-                          exit={
-                            prefersReduced
-                              ? { opacity: 0 }
-                              : { opacity: 0, height: 0, marginTop: 0 }
-                          }
-                          transition={{ duration: 0.32, ease: EASE }}
-                          className="overflow-hidden border-t border-[#171717]/12 pt-4"
-                        >
-                          <p className="text-base leading-relaxed text-[#171717]/85">
-                            {item.explanation}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </button>
-                </div>
+                  <h3 className="text-[clamp(30px,3vw,44px)] font-normal uppercase leading-none tracking-[-0.035em] transition-colors duration-500 group-hover:text-[#F7F4EF]">
+                    {item.question}
+                  </h3>
+                  <p className="mt-3 text-[14px] font-medium text-[#171717]/80 transition-colors duration-500 group-hover:text-[#F7F4EF]/85">{item.summary}</p>
+                  <p className="mt-3 text-[14px] leading-relaxed text-[#171717]/60 transition-colors duration-500 group-hover:text-[#F7F4EF]/60">
+                    {item.explanation}
+                  </p>
+                </article>
               </StaggerItem>
             );
           })}
         </StaggerContainer>
 
-        <p className="mt-10 text-sm sm:text-base font-medium text-[#171717]/80 border-l-2 border-[#C94B62] pl-4">
-          {THREE_QUESTIONS.closingNote}
+        <p className="mt-10 inline-flex items-center gap-3 text-[14px] text-[#171717]/60">
+          <Asterisk className="h-4 w-4 text-[#C94B62]" />
+          Besturing · Architectuur · Cultuur
         </p>
       </div>
     </section>

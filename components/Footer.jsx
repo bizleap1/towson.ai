@@ -1,61 +1,41 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
 import { FOOTER_DATA } from "@/data/towsonData";
+import { PillarShape, PILLAR_COLOURS, PILLAR_KINDS } from "./DesignMarks";
 
 export default function Footer({ onOpenContact }) {
   return (
-    <footer className="bg-[#171717] text-[#F7F4EF] border-t border-[#F7F4EF]/14">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Brand column */}
+    <footer className="bg-[#141414] text-[#F7F4EF]">
+      <div className="mx-auto max-w-[1320px] px-5 pb-10 sm:px-8">
+        <div className="grid grid-cols-1 gap-12 border-t border-[#F7F4EF]/15 pt-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            {/* Unmodified logo presented on Warm Ivory surface to preserve exact colors */}
-            <a
-              href="#home"
-              aria-label="Towson.AI Home"
-              className="inline-block rounded-sm bg-[#F7F4EF] px-3.5 py-2"
-            >
-              <img
-                src="/images/towson-logo.webp"
-                alt="Towson.AI logo"
-                className="h-7 w-auto object-contain"
-              />
+            {/* Unmodified logo on an ivory chip, so its colours stay exact */}
+            <a href="#home" aria-label="Towson.AI Home" className="inline-block rounded-full bg-[#F7F4EF] px-4 py-2">
+              <img src="/images/towson-logo.webp" alt="Towson.AI logo" className="h-7 w-auto object-contain" />
             </a>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#F7F4EF]/75">
-              {FOOTER_DATA.tagline}
-            </p>
+            <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-[#F7F4EF]/65">{FOOTER_DATA.tagline}</p>
             <button
               type="button"
               onClick={() => onOpenContact("algemeen")}
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#C94B62] hover:text-[#F7F4EF] transition-colors cursor-pointer"
+              className="mt-6 inline-flex cursor-pointer items-center gap-2 border-b border-[#F7F4EF]/30 pb-1 text-[14px] font-medium transition-colors hover:border-[#C94B62] hover:text-[#C94B62]"
             >
-              <span>Neem direct contact op</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              Neem direct contact op
             </button>
           </div>
 
-          {/* Link columns */}
-          <div className="lg:col-span-8 grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
             {FOOTER_DATA.columns.map((col) => (
               <div key={col.heading}>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F7F4EF]/55">
-                  {col.heading}
-                </h3>
-                <ul className="mt-4 space-y-2.5">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F7F4EF]/45">{col.heading}</h3>
+                <ul className="mt-5 space-y-3">
                   {col.links.map((link) => (
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        {...(link.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        className="inline-flex items-center gap-1 text-sm text-[#F7F4EF]/80 hover:text-[#C94B62] transition-colors"
+                        {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="inline-flex items-center text-[14px] text-[#F7F4EF]/75 transition-colors hover:text-[#C94B62]"
                       >
                         <span>{link.label}</span>
-                        {link.external && (
-                          <ArrowUpRight className="h-3 w-3 opacity-70" aria-hidden="true" />
-                        )}
                       </a>
                     </li>
                   ))}
@@ -65,24 +45,20 @@ export default function Footer({ onOpenContact }) {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-14 flex flex-col gap-4 border-t border-[#F7F4EF]/14 pt-8 sm:flex-row sm:items-center sm:justify-between text-xs text-[#F7F4EF]/60">
-          <p>{FOOTER_DATA.legal.copyright}</p>
+        <div className="mt-16 flex flex-col gap-5 border-t border-[#F7F4EF]/15 pt-8 text-[12px] text-[#F7F4EF]/50 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <span className="flex items-center gap-1.5" aria-hidden="true">
+              {PILLAR_KINDS.map((k, i) => (
+                <PillarShape key={k} kind={k} colour={PILLAR_COLOURS[i]} className="h-3 w-3" />
+              ))}
+            </span>
+            <p>{FOOTER_DATA.legal.copyright}</p>
+          </div>
           <div className="flex flex-wrap items-center gap-6">
-            <a
-              href={FOOTER_DATA.legal.privacyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#F7F4EF] transition-colors"
-            >
+            <a href={FOOTER_DATA.legal.privacyUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#F7F4EF]">
               Privacy policy
             </a>
-            <a
-              href={FOOTER_DATA.legal.termsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#F7F4EF] transition-colors"
-            >
+            <a href={FOOTER_DATA.legal.termsUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#F7F4EF]">
               Algemene voorwaarden
             </a>
           </div>

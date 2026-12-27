@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, CheckCircle2, ArrowUpRight } from "lucide-react";
+import { X, CheckCircle2 } from "lucide-react";
 
 export default function ContactModal({ isOpen, topic, onClose }) {
   const [formState, setFormState] = useState({
@@ -250,18 +250,16 @@ export default function ContactModal({ isOpen, topic, onClose }) {
                     href="https://towson.ai/contact/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#171717]/70 hover:text-[#C94B62]"
+                    className="inline-flex items-center text-xs font-medium text-[#171717]/70 hover:text-[#C94B62] transition-colors"
                   >
                     <span>Of bezoek towson.ai/contact</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
 
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#C94B62] px-6 py-3 text-sm font-semibold text-[#F7F4EF] hover:bg-[#171717] transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center rounded-sm bg-[#C94B62] px-6 py-3 text-sm font-semibold text-[#F7F4EF] hover:bg-[#171717] transition-colors cursor-pointer"
                   >
                     <span>Verzenden</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               </form>
