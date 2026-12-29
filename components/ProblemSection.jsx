@@ -6,9 +6,9 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useSpring, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
 import { PROBLEM_SECTION } from "@/data/towsonData";
-import { Asterisk, ArrowLink } from "./DesignMarks";
+import { Asterisk, ArrowLink, PillButton } from "./DesignMarks";
 
 const rand = (n) => Math.abs(Math.sin(n * 127.1 + 311.7) * 43758.5453) % 1;
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -105,7 +105,8 @@ function draw(ctx, W, H, t) {
   });
 }
 
-export default function ProblemSection() {
+export default function ProblemSection({ onOpenContact }) {
+  const [active, setActive] = useState(0); // which problem the 3-dot pager shows
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
   const still = useReducedMotion();
@@ -145,13 +146,20 @@ export default function ProblemSection() {
     return () => window.removeEventListener("resize", onResize);
   }, [still]);
 
+  // the pager steps through the three problems on its own, like the reference slider
+  useEffect(() => {
+    if (still) return;
+    const id = setTimeout(() => setActive((i) => (i + 1) % PROBLEM_SECTION.points.length), 2400);
+    return () => clearTimeout(id);
+  }, [still, active]); // restarts after every change, so a click gets a full 2.4 s before it moves on
+
   // pure fade, one after another, driven by scroll
   const useFade = (from) => {
     const opacity = useTransform(smooth, (v) => ease(range(v, from, from + 0.07)));
     return still ? undefined : { opacity };
   };
   const line1 = useFade(0.61), line2 = useFade(0.64), line3 = useFade(0.67);
-  const deco = useFade(0.63), intro = useFade(0.7), link = useFade(0.72);
+  const deco = useFade(0.63), intro = useFade(0.7), link = useFade(0.72), bottom = useFade(0.75);
   const decoX = useTransform(smooth, [0.63, 0.75], [-60, 0]);
   const drift = useTransform(smooth, [0.6, 1], [30, -30]);
 
@@ -165,13 +173,13 @@ export default function ProblemSection() {
           {[["2%", "29%"], ["8%", "43%"], ["3%", "57%"], ["9%", "72%"], ["4%", "80%"]].map(([left, top], i) => (
             <motion.span key={i} className="absolute flex items-center" style={{ left, top, y: still || i % 2 ? 0 : drift }}>
               <span className="-mr-4 h-7 w-16 bg-[#F7F4EF]/[0.05]" />
-              <span className="h-7 w-7 rounded-full bg-[#F7F4EF]" />
+              <span className="h-7 w-7 rounded-full bg-[#FBEFF1]" />
             </motion.span>
           ))}
         </motion.div>
 
         <div className="relative mx-auto flex h-full max-w-[1220px] flex-col justify-center px-5 pt-16 sm:px-8 lg:pl-24">
-          <h2 id="problem-heading" className="text-[clamp(36px,5.6vw,84px)] font-normal leading-[1.12] tracking-[-0.03em]">
+          <h2 id="problem-heading" className="text-[clamp(38px,min(6vw,10.5svh),96px)] font-normal leading-[1.02] tracking-[-0.03em]">
             <motion.span style={line1} className="flex items-center gap-[0.25em] sm:pl-16">
               <Asterisk className="h-[0.7em] w-[0.7em] shrink-0 text-[#C94B62]" />
               {PROBLEM_SECTION.title}
@@ -180,12 +188,66 @@ export default function ProblemSection() {
             <motion.span style={line3} className="block text-right">niet altijd.</motion.span>
           </h2>
 
-          <motion.div style={intro} className="ml-auto mt-6 max-w-[390px]">
-            <p className="text-[15px] leading-relaxed text-[#F7F4EF]/75 sm:text-[16px]">{PROBLEM_SECTION.intro}</p>
-          </motion.div>
-          <motion.div style={link} className="ml-auto mt-4 w-full max-w-[390px]">
-            <ArrowLink href="#wat-we-doen" dark>Onze diensten</ArrowLink>
-          </motion.div>
+          <div className="mt-6 flex flex-col gap-8 lg:mt-[min(3svh,28px)] lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
+            <div className="lg:col-span-4 lg:col-start-9">
+              <motion.div style={intro} className="max-w-[390px]">
+                <p className="text-[15px] leading-relaxed text-[#F7F4EF]/75 sm:text-[16px]">{PROBLEM_SECTION.intro}</p>
+              </motion.div>
+              <motion.div style={link} className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <ArrowLink href="#wat-we-doen" dark>{PROBLEM_SECTION.link}</ArrowLink>
+                <PillButton onClick={() => onOpenContact?.("algemeen")} className="!h-11 whitespace-nowrap !px-6 !text-[14px]">
+                  {PROBLEM_SECTION.button}
+                </PillButton>
+              </motion.div>
+            </div>
+
+            {/* bottom row from the reference: pager in the middle, short text under it, pill button right */}
+            <motion.div style={bottom} className="relative z-20 lg:col-span-4 lg:col-start-4 lg:row-start-1">
+              <div className="min-w-0">
+                <div role="tablist" aria-label="Herkenbare situaties" className="flex items-center gap-1">
+                  {PROBLEM_SECTION.points.map((point, i) => (
+                    <button
+                      key={point.number}
+                      type="button"
+                      role="tab"
+                      aria-selected={active === i}
+                      aria-label={point.title}
+                      onClick={() => setActive(i)}
+                      className="group flex h-11 w-11 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-[#C94B62]"
+                    >
+                      {/* 44px click area, the visible dot grows when active */}
+                      <span
+                        className={`flex items-center justify-center rounded-full text-[12px] font-semibold transition-all duration-300 ${active === i ? "h-9 w-9 bg-[#C94B62] text-[#F7F4EF]" : "h-3 w-3 bg-[#F7F4EF]/30 text-transparent group-hover:h-4 group-hover:w-4 group-hover:bg-[#F7F4EF]/70"
+                          }`}
+                      >
+                        {active === i ? i + 1 : ""}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActive((i) => (i + 1) % PROBLEM_SECTION.points.length)}
+                  className="relative mt-2 block min-h-[60px] max-w-[380px] cursor-pointer pl-1 text-left"
+                  aria-live="polite"
+                  aria-label="Volgende situatie"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={active}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                    >
+                      <p className="text-[15px] font-medium text-[#F7F4EF]">{PROBLEM_SECTION.points[active].title}</p>
+                      <p className="mt-1 text-[14px] leading-relaxed text-[#F7F4EF]/65">{PROBLEM_SECTION.questions[active]}</p>
+                    </motion.div>
+                  </AnimatePresence>
+                </button>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>

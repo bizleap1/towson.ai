@@ -17,7 +17,7 @@ export default function TrainingSection({ onOpenContact }) {
     <section
       id="trainingen"
       aria-labelledby="training-heading"
-      className="overflow-x-clip bg-[#F7F4EF] py-16 text-[#171717] md:py-24"
+      className="overflow-x-clip bg-[#FBEFF1] py-16 text-[#171717] md:py-24"
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
@@ -43,9 +43,8 @@ export default function TrainingSection({ onOpenContact }) {
             return (
               <div
                 key={training.id}
-                className={`border-b border-[#171717]/12 transition-colors duration-300 ${
-                  isOpen ? "bg-[#F1DEE2]" : "bg-transparent hover:bg-[#EDEAE5]/55"
-                }`}
+                className={`border-b border-[#171717]/12 transition-colors duration-300 ${isOpen ? "bg-[#F1DEE2]" : "bg-transparent hover:bg-[#F5E1E6]/55"
+                  }`}
               >
                 <button
                   type="button"
@@ -57,16 +56,14 @@ export default function TrainingSection({ onOpenContact }) {
                   {/* Left: Number & Dutch Training Title */}
                   <div className="flex items-baseline gap-4 lg:col-span-8">
                     <span
-                      className={`text-[13px] font-semibold tracking-[0.12em] transition-colors ${
-                        isOpen ? "text-[#C94B62]" : "text-[#171717]/40"
-                      }`}
+                      className={`text-[13px] font-semibold tracking-[0.12em] transition-colors ${isOpen ? "text-[#C94B62]" : "text-[#171717]/40"
+                        }`}
                     >
                       0{idx + 1}
                     </span>
                     <h3
-                      className={`text-[clamp(20px,2.1vw,30px)] font-normal uppercase leading-[1.08] tracking-[-0.025em] transition-colors ${
-                        isOpen ? "text-[#171717]" : "text-[#171717]/70"
-                      }`}
+                      className={`text-[clamp(20px,2.1vw,30px)] font-normal leading-[1.08] tracking-[-0.025em] transition-colors ${isOpen ? "text-[#171717]" : "text-[#171717]/70"
+                        }`}
                     >
                       {training.title}
                     </h3>
@@ -75,9 +72,8 @@ export default function TrainingSection({ onOpenContact }) {
                   {/* Right: Compact duration & price summary when collapsed */}
                   <div className="flex flex-wrap items-center gap-3 text-[12px] lg:col-span-4 lg:justify-end">
                     <span
-                      className={`font-medium transition-colors ${
-                        isOpen ? "text-[#171717]" : "text-[#171717]/55"
-                      }`}
+                      className={`font-medium transition-colors ${isOpen ? "text-[#171717]" : "text-[#171717]/55"
+                        }`}
                     >
                       {training.duration}
                     </span>
@@ -85,9 +81,8 @@ export default function TrainingSection({ onOpenContact }) {
                       ·
                     </span>
                     <span
-                      className={`transition-colors ${
-                        isOpen ? "text-[#171717]/85" : "text-[#171717]/55"
-                      }`}
+                      className={`transition-colors ${isOpen ? "text-[#171717]/85" : "text-[#171717]/55"
+                        }`}
                     >
                       {training.price}
                     </span>

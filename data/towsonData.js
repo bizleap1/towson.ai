@@ -1,13 +1,17 @@
 export const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "Wat we doen", href: "#wat-we-doen" },
-  { label: "Onze aanpak", href: "#onze-aanpak" },
-  { label: "Trainingen", href: "#trainingen" },
-  { label: "Kenniscentrum", href: "#kenniscentrum" },
-  { label: "Onze mensen", href: "#onze-mensen" },
+  { label: "Home", href: "/" },
+  { label: "Wat we doen", href: "/#wat-we-doen" },
+  { label: "Trainingen", href: "/trainingen" },
+  { label: "Onze aanpak", href: "/#onze-aanpak" },
+  { label: "Kenniscentrum", href: "/kenniscentrum" },
+  { label: "Onze mensen", href: "/over-ons" },
 ];
 
 export const HERO_CONTENT = {
+  eyebrow: "AI-TRANSFORMATIE",
+  title: "AI die past bij je organisatie.",
+  titleAccent: "En werkt in de praktijk.",
+  lead: "Towson.AI helpt om AI-ideeën te vertalen naar onderbouwde keuzes en bruikbare toepassingen.",
   headline: "Van AI ambitie naar",
   headlineAccent: "resultaat in de praktijk",
   description:
@@ -15,10 +19,10 @@ export const HERO_CONTENT = {
   primaryCta: "Contact",
   secondaryCta: "Onze diensten",
   topics: [
-    { label: "AI implementatie", href: "#wat-we-doen" },
-    { label: "AI-strategie", href: "#wat-we-doen" },
-    { label: "AI training", href: "#trainingen" },
-    { label: "AI automatisering", href: "#wat-we-doen" },
+    { label: "AI implementatie", href: "/#wat-we-doen" },
+    { label: "AI-strategie", href: "/#wat-we-doen" },
+    { label: "AI training", href: "/trainingen" },
+    { label: "AI automatisering", href: "/#wat-we-doen" },
   ],
   pillars: ["Mensen", "Processen", "Data en AI"],
   connectors: {
@@ -54,6 +58,14 @@ export const PROBLEM_SECTION = {
         "Technologie krijgt alle aandacht, terwijl de vraag wat er in het dagelijkse werk verandert en wat medewerkers nodig hebben pas achteraf wordt gesteld.",
     },
   ],
+  // short questions from the concept, shown under the 3-dot pager
+  questions: [
+    "Welke toepassing verdient als eerste aandacht?",
+    "Hoe kom je van experiment naar dagelijks gebruik?",
+    "Wat verandert er in hun werk, en wat hebben ze nodig?",
+  ],
+  link: "Wat we doen",
+  button: "Boek een gesprek",
 };
 
 export const THREE_QUESTIONS = {
@@ -69,7 +81,7 @@ export const THREE_QUESTIONS = {
       question: "Kan het?",
       summary: "Technische en organisatorische haalbaarheid.",
       explanation:
-        "Past de toepassing bij jullie gegevens, systemen, processen en beschikbare kennis? We toetsen vooraf wat er nodig is om betrouwbaar te werken.",
+        "Past de toepassing bij jullie gegevens, systemen, processen en beschikbare kennis?",
     },
     {
       id: "mag-het",
@@ -78,7 +90,7 @@ export const THREE_QUESTIONS = {
       question: "Mag het?",
       summary: "Regels, ethiek en menselijke controle.",
       explanation:
-        "Welke regels, waarden en afspraken gelden? Wie beslist en wie houdt toezicht? Zo blijft AI-gebruik uitlegbaar en in lijn met de EU AI Act.",
+        "Welke regels, waarden en afspraken gelden? Wie beslist en wie houdt toezicht?",
     },
     {
       id: "willen-we-het",
@@ -87,28 +99,53 @@ export const THREE_QUESTIONS = {
       question: "Willen we het?",
       summary: "Waarde voor mens en werkpraktijk.",
       explanation:
-        "Verbetert dit het werk daadwerkelijk? Welke gevolgen, behoeften en zorgen moeten meewegen zodat mensen er met vertrouwen mee werken?",
+        "Verbetert dit het werk? Welke gevolgen, behoeften en zorgen moeten meewegen?",
     },
   ],
 };
 
 export const SHAPE_INTRO = {
-  tag: "AI implementatie die werkt voor jouw organisatie",
-  first: "Werk",
-  second: "slimmer",
-  third: "met AI",
-  text: "Ons doel is organisaties te begeleiden in hun digitale transformatie binnen de 4e industriële revolutie.",
-  cta: "Bekijk AI SmartStart",
+  tag: "Besturing, architectuur en cultuur",
+  first: "Mensen",
+  second: "processen",
+  third: "data en AI",
+  text: "Dat doen we door besturing, architectuur en cultuur te verbinden. Met aandacht voor mensen, processen en data: de basis van iedere verandering die echt gaat werken.",
+  cta: "Bekijk onze aanpak",
+  ctaHref: "#onze-aanpak",
 };
 
 export const SERVICES_SECTION = {
-  title: "Ontdek AI SmartStart",
-  intro: "Van strategie tot en met implementatie: we maken AI begrijpelijk, toepasbaar en direct waardevol.",
+  title: "Van een goede vraag naar een werkbare stap.",
+  intro: "We spreken vooraf af wat Towson, jullie organisatie en eventuele partners doen.",
+  link: "Bekijk onze aanpak",
+  // left card shows 01 then 03, right card 02 then 04 (they change in turns, like the reference)
   items: [
-    { title: "AI Start", side: "Slim starten met AI", description: "Een duidelijke strategie en direct zicht op kansen voor groei en innovatie met AI.", href: "https://towson.ai/ai-smartstart/", image: "/images/kenniscentrum/kennisbank.png", thumb: "/images/kenniscentrum/blog.png" },
-    { title: "AI Ready", side: "Van plan naar praktijk", description: "De hele organisatie klaar voor verantwoorde en schaalbare AI-toepassingen.", href: "https://towson.ai/ai-ready/", image: "/images/kenniscentrum/webinar.png", thumb: "/images/contact-bg.png" },
-    { title: "AI Accelerator", side: "Je eerste AI-MVP", description: "Realiseer binnen een paar weken je eerste AI-MVP, snel en zorgvuldig.", href: "https://towson.ai/ai-realisatie-accelerator/", image: "/images/contact-bg.png", thumb: "/images/kenniscentrum/webinar.png" },
-    { title: "Ethisch advies", side: "Verantwoorde keuzes", description: "Wij helpen je AI veilig, eerlijk en toekomstgericht in te zetten.", href: "https://towson.ai/ethisch-advies/", image: "/images/kenniscentrum/blog.png", thumb: "/images/kenniscentrum/kennisbank.png" },
+    {
+      number: "01",
+      title: "Richting kiezen",
+      side: "Waarde en haalbaarheid",
+      description: "Ambities vertalen naar concrete mogelijkheden. Samen wegen we waarde, haalbaarheid en risico’s af.",
+    },
+    {
+      number: "02",
+      title: "Verantwoord organiseren",
+      side: "Menselijke controle",
+      description: "Werkbare afspraken over eigenaarschap, besluitvorming, gegevensgebruik en menselijke controle.",
+      layout: "grid",
+    },
+    {
+      number: "03",
+      title: "Van idee naar praktijk",
+      side: "Afgebakend beproeven",
+      description: "Een afgebakende toepassing beproeven. Vooraf bepalen wat je wilt leren, achteraf bewust kiezen hoe je verdergaat.",
+    },
+    {
+      number: "04",
+      title: "Mensen meenemen",
+      side: "Bewust AI-gebruik",
+      description: "Training, coaching en begeleiding voor bewust AI-gebruik. Samen met medewerkers en leidinggevenden.",
+      layout: "image",
+    },
   ],
 };
 
@@ -149,14 +186,14 @@ export const APPROACH_SECTION = {
 export const TEAM_SECTION = {
   eyebrow: "ONZE MENSEN",
   title: "Met wie wil je sparren?",
-  intro:
-    "Wij zijn een multidisciplinair team van strategie- en transformatieconsultants, trainers en CAICO’s (Certified AI Compliance Officers). Een concrete vraag is genoeg om te beginnen.",
+  intro: "Een concrete vraag is genoeg om te beginnen. Neem rechtstreeks contact op met een van ons.",
+  // the three people from the concept; Mitchell and Marjorie (live site) can be added back here later
   members: [
     {
       id: "aral",
       name: "Aral",
       role: "AI & Innovatie Lead",
-      description: "Richting, governance en praktische toepassing.",
+      description: "Richting, governance en toepassing",
       image: "/images/team/aral.png",
       cta: "Neem contact op met Aral",
     },
@@ -164,7 +201,7 @@ export const TEAM_SECTION = {
       id: "william",
       name: "William",
       role: "AI, data & architectuur",
-      description: "Van keuzes naar werkende oplossingen en implementatie.",
+      description: "Van keuzes naar werkende oplossingen",
       image: "/images/team/william.jpg",
       cta: "Neem contact op met William",
     },
@@ -172,28 +209,13 @@ export const TEAM_SECTION = {
       id: "peter",
       name: "Peter",
       role: "Leiderschap & organisatieverandering",
-      description: "Coaching van management, directie en teams bij verandering.",
+      description: "Coaching van management en directie",
       image: "/images/team/peter.jpg",
       cta: "Neem contact op met Peter",
     },
-    {
-      id: "mitchell",
-      name: "Mitchell",
-      role: "Strategisch leider in AI-transformatie",
-      description: "Begeleidt organisaties bij strategische AI-keuzes en opschaling.",
-      image: "/images/team/mitchell.jpg",
-      cta: "Neem contact op met Mitchell",
-    },
-    {
-      id: "marjorie",
-      name: "Marjorie",
-      role: "Mede-oprichter",
-      description: "Verbindt strategie, mensgericht organiseren en duurzame verandering.",
-      image: "/images/team/marjorie.png",
-      cta: "Neem contact op met Marjorie",
-    },
   ],
 };
+
 
 export const KNOWLEDGE_SECTION = {
   eyebrow: "KENNISCENTRUM",
@@ -317,48 +339,49 @@ export const TRAINING_SECTION = {
 };
 
 export const FINAL_CTA = {
-  title: "Klaar om AI met een mens te bespreken?",
-  subtitle:
-    "Geen robotgesprek, gewoon een goed gesprek over hoe AI jouw organisatie verder kan helpen. Een concrete vraag is genoeg.",
+  title: "Klaar om AI voor jullie te laten werken?",
+  subtitle: "Een concrete vraag is genoeg. Samen bepalen we een passende volgende stap.",
   ctaLabel: "Boek een gesprek",
 };
 
 export const FOOTER_DATA = {
   tagline: "Duurzame verandering, blijvende impact.",
+  // columns and labels exactly as in the concept PDF; links go to the new pages where they exist,
+  // otherwise to the live towson.ai page until that page is rebuilt
   columns: [
     {
-      heading: "Navigatie",
+      heading: "AI-transformatie",
       links: [
-        { label: "Home", href: "#home" },
-        { label: "Wat we doen", href: "#wat-we-doen" },
-        { label: "Onze aanpak", href: "#onze-aanpak" },
-        { label: "Onze mensen", href: "#onze-mensen" },
+        { label: "Wat we doen", href: "/#wat-we-doen" },
+        { label: "Onze aanpak", href: "/#onze-aanpak" },
       ],
     },
     {
-      heading: "AI-expertise",
+      heading: "Expertise",
       links: [
-        { label: "Strategie en governance", href: "#wat-we-doen" },
-        { label: "Begeleiding en adoptie", href: "#wat-we-doen" },
-        { label: "Drie kernvragen", href: "#drie-vragen" },
-        { label: "AI SmartStart", href: "https://towson.ai/ai-smartstart/", external: true },
+        { label: "Strategie en governance", href: "/#wat-we-doen" },
+        { label: "Begeleiding en adoptie", href: "/#wat-we-doen" },
       ],
     },
     {
       heading: "Trainingen",
       links: [
-        { label: "AI-geletterdheid", href: "#trainingen" },
-        { label: "AI basics", href: "#trainingen" },
-        { label: "Prompting (gevorderd)", href: "#trainingen" },
-        { label: "AI ethiek en veiligheid", href: "#trainingen" },
+        { label: "AI-geletterdheid", href: "/trainingen" },
+        { label: "Werken met AI", href: "/trainingen" },
       ],
     },
     {
-      heading: "Kenniscentrum & Contact",
+      heading: "Kenniscentrum",
       links: [
-        { label: "Webinars", href: "#kenniscentrum" },
-        { label: "Kennisbank", href: "#kenniscentrum" },
-        { label: "Blogs", href: "#kenniscentrum" },
+        { label: "Blogs en inzichten", href: "/kenniscentrum" },
+        { label: "Praktische handvatten", href: "/kenniscentrum" },
+      ],
+    },
+    {
+      heading: "Contact",
+      links: [
+        { label: "Onze mensen", href: "/over-ons" },
+        { label: "Over Towson", href: "/over-ons" },
         {
           label: "LinkedIn",
           href: "https://www.linkedin.com/company/towson-nederland-bv/posts/?feedView=all",
@@ -368,8 +391,50 @@ export const FOOTER_DATA = {
     },
   ],
   legal: {
-    copyright: "© 2026 Towson.AI · Alle rechten voorbehouden",
+    copyright: "Copyright © 2026 Towson.AI",
     privacyUrl: "https://towson.ai/privacy-policy/",
     termsUrl: "https://towson.ai/alg-voorwaarden/",
   },
+};
+
+// Contact page: text from towson.ai/contact (the AI SmartStart line is left out, that package is not in the new site)
+export const CONTACT_PAGE = {
+  eyebrow: "CONTACT",
+  title: "Elke AI-implementatie begint met één contactmoment.",
+  intro: "Stel je vraag, deel je idee of plan een verkenning. Wij zijn er om samen impact te maken.",
+  formTitle: "Klaar om AI met een mens te bespreken?",
+  formIntro: "Geen robotgesprek, gewoon een goed gesprek over hoe AI jouw organisatie verder kan helpen.",
+  company: "Towson Nederland BV",
+  address: ["Clarissenhof 5B", "4133 AB Vianen"],
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Towson+Nederland+BV+Clarissenhof+5B+4133+AB+Vianen",
+  // same map as towson.ai/contact: Google Maps on the office, zoom 12
+  mapEmbed: "https://maps.google.com/maps?q=Towson%20Nederland%20BV%2C%20Clarissenhof%205B%2C%204133%20AB%20Vianen&t=m&z=12&ie=UTF8&iwloc=&output=embed",
+  socials: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/towson-nederland-bv/" },
+    { label: "YouTube", href: "https://www.youtube.com/@towsonnederland8609" },
+  ],
+};
+
+// /over-ons (same URL as the live site). Verified text only: intro = live-site team intro, tagline + CTA = concept.
+// Replace/extend with the exact live-page text once it is pasted in.
+export const ABOUT_PAGE = {
+  eyebrow: "OVER ONS",
+  title: "Duurzame verandering, blijvende impact.",
+  intro:
+    "Wij zijn een multidisciplinair team van strategie- en transformatieconsultants, trainers en CAICO’s (Certified AI Compliance Officers).",
+  teamTitle: "Onze mensen",
+  members: [
+    { id: "aral", name: "Aral", role: "AI & Innovatie Lead", image: "/images/team/aral.png" },
+    { id: "william", name: "William", role: "AI, data & architectuur", image: "/images/team/william.jpg" },
+    { id: "peter", name: "Peter", role: "Leiderschap & organisatieverandering", image: "/images/team/peter.jpg" },
+    { id: "mitchell", name: "Mitchell", role: "Strategisch leider in AI-transformatie", image: "/images/team/mitchell.jpg" },
+    { id: "marjorie", name: "Marjorie", role: "Mede-oprichter", image: "/images/team/marjorie.png" },
+  ],
+  joinTitle: "Jij?",
+  // image from the live "Jij?" card (towson.ai/wp-content/uploads/2026/07/Untitled-design-2026-07-15T153045.838.png), saved as:
+  joinImage: "/images/team/jij.webp",
+  joinLink: { label: "Werken bij", href: "https://towson.ai/werken-bij/" },
+  ctaTitle: "Klaar om AI voor jullie te laten werken?",
+  ctaText: "Een concrete vraag is genoeg. Samen bepalen we een passende volgende stap.",
+  ctaButton: "Boek een gesprek",
 };

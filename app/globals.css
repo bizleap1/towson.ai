@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ivory: #F7F4EF;
+  --bg-ivory: #FBEFF1;
   --ink-charcoal: #171717;
   --accent-crimson: #C94B62;
   --surface-blush: #F1DEE2;
@@ -10,7 +10,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg-ivory);
   color: var(--ink-charcoal);
   scrollbar-width: none;
@@ -49,9 +48,19 @@ body {
   animation: halftone-pulse 4s ease-in-out infinite;
   transform-origin: 0 0;
 }
+
 @keyframes halftone-pulse {
-  0%, 100% { opacity: 0.15; transform: scale(0.7); }
-  50% { opacity: 0.85; transform: scale(1.1); }
+
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.1);
+  }
 }
 
 /* Big outline titles for inactive items (reference "HEALTHCARE") */
@@ -68,6 +77,13 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent-crimson);
   outline-offset: 3px;
+}
+
+/* form fields show focus with their own rose border/underline, so no extra ring around them */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

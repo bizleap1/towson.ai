@@ -33,7 +33,7 @@ export default function ThreeQuestionsSection() {
     <section
       id="drie-vragen"
       aria-labelledby="three-questions-heading"
-      className="overflow-x-clip bg-[#F7F4EF] pt-14 pb-10 text-[#171717] md:pt-[80px] md:pb-12"
+      className="overflow-x-clip bg-[#FBEFF1] pt-14 pb-10 text-[#171717] md:pt-[80px] md:pb-12"
     >
       <div className="mx-auto max-w-[1320px] px-6 sm:px-8">
         {/* Heading & Intro */}
@@ -79,19 +79,17 @@ export default function ThreeQuestionsSection() {
 
                   {/* Node row with thin editorial connecting line to next node */}
                   <div className="relative mt-4 flex w-full items-center">
-                    <div className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#F7F4EF]">
+                    <div className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#FBEFF1]">
                       <span
                         aria-hidden="true"
-                        className={`absolute inset-0 rounded-full border transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          isActive
+                        className={`absolute inset-0 rounded-full border transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive
                             ? "scale-125 border-[#171717]/20 opacity-100"
                             : "scale-95 border-transparent opacity-0"
-                        }`}
+                          }`}
                       />
                       <span
-                        className={`relative transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          isActive ? "scale-110 rotate-[8deg]" : "scale-100 rotate-0"
-                        }`}
+                        className={`relative transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive ? "scale-110 rotate-[8deg]" : "scale-100 rotate-0"
+                          }`}
                       >
                         <PillarShape kind={look.kind} colour={look.colour} className="h-12 w-12" />
                       </span>
@@ -118,9 +116,8 @@ export default function ThreeQuestionsSection() {
 
                   {/* Question & short explanation near the node */}
                   <h3
-                    className={`mt-7 text-[clamp(26px,2.5vw,38px)] font-normal uppercase leading-none tracking-[-0.03em] transition-colors duration-500 ${
-                      isActive ? "text-[#171717]" : "text-[#171717]/75"
-                    }`}
+                    className={`mt-7 text-[clamp(26px,2.5vw,38px)] font-normal leading-none tracking-[-0.03em] transition-colors duration-500 ${isActive ? "text-[#171717]" : "text-[#171717]/75"
+                      }`}
                   >
                     {item.question}
                   </h3>
@@ -151,11 +148,10 @@ export default function ThreeQuestionsSection() {
                   onClick={() => setActiveIndex(idx)}
                   className="relative flex items-start gap-5"
                 >
-                  <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F7F4EF]">
+                  <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FBEFF1]">
                     <span
-                      className={`transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isActive ? "scale-110 rotate-[8deg]" : "scale-100 rotate-0"
-                      }`}
+                      className={`transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive ? "scale-110 rotate-[8deg]" : "scale-100 rotate-0"
+                        }`}
                     >
                       <PillarShape kind={look.kind} colour={look.colour} className="h-10 w-10" />
                     </span>
@@ -167,7 +163,7 @@ export default function ThreeQuestionsSection() {
                       <span aria-hidden="true">·</span>
                       <span>{item.pillar}</span>
                     </div>
-                    <h3 className="mt-2 text-[28px] font-normal uppercase leading-none tracking-[-0.03em] text-[#171717]">
+                    <h3 className="mt-2 text-[28px] font-normal leading-none tracking-[-0.03em] text-[#171717]">
                       {item.question}
                     </h3>
                     <p className="mt-2.5 text-[14px] leading-relaxed text-[#171717]/68">

@@ -5,25 +5,33 @@ import Navbar from "./Navbar";
 import HeroSection from "./HeroSection";
 import ShapeIntroSection from "./ShapeIntroSection";
 import ProblemSection from "./ProblemSection";
+import ServicesSection from "./ServicesSection";
+import ApproachSection from "./ApproachSection";
 import ThreeQuestionsSection from "./ThreeQuestionsSection";
 import TeamSection from "./TeamSection";
-import KnowledgeSection from "./KnowledgeSection";
-import TrainingSection from "./TrainingSection";
 import FinalCtaSection from "./FinalCtaSection";
 import Footer from "./Footer";
-import ContactModal from "./ContactModal";
+import ScrollManager from "./ScrollManager";
 
 export default function HomePageClient() {
-  const [contactOpen, setContactOpen] = useState(false);
-  const [contactTopic, setContactTopic] = useState("algemeen");
+  // every "Boek een gesprek" / "Contact" / "Neem contact op met…" button scrolls to the form at the bottom
+  // (the live site has no pop-up). Later this can point to a separate contact page instead.
+  const [contact, setContact] = useState({ topic: "algemeen", id: 0 });
 
   const handleOpenContact = (topic = "algemeen") => {
-    setContactTopic(topic);
-    setContactOpen(true);
+    setContact((c) => ({ topic, id: c.id + 1 }));
+    const form = document.getElementById("contact");
+    if (!form) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const top = form.getBoundingClientRect().top + window.scrollY;
+    if (!reduced && Math.abs(top - window.scrollY) > window.innerHeight * 3) {
+      window.scrollTo({ top: top - window.innerHeight * 0.6, behavior: "instant" });
+    }
+    window.scrollTo({ top, behavior: reduced ? "instant" : "smooth" });
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F4EF] text-[#171717]">
+    <div className="min-h-screen flex flex-col bg-[#FBEFF1] text-[#171717]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-sm focus:bg-[#171717] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#F7F4EF]"
@@ -31,6 +39,7 @@ export default function HomePageClient() {
         Direct naar inhoud
       </a>
 
+      <ScrollManager />
       <Navbar onOpenContact={handleOpenContact} />
 
       <main id="main-content" className="flex-1">
@@ -38,20 +47,14 @@ export default function HomePageClient() {
           <ShapeIntroSection />
           <ProblemSection onOpenContact={handleOpenContact} />
         </HeroSection>
+        <ServicesSection onOpenContact={handleOpenContact} />
         <ThreeQuestionsSection />
+        <ApproachSection />
         <TeamSection onOpenContact={handleOpenContact} />
-        <KnowledgeSection />
-        <TrainingSection onOpenContact={handleOpenContact} />
-        <FinalCtaSection onOpenContact={handleOpenContact} />
+        <FinalCtaSection topic={contact.topic} requestId={contact.id} />
       </main>
 
       <Footer onOpenContact={handleOpenContact} />
-
-      <ContactModal
-        isOpen={contactOpen}
-        topic={contactTopic}
-        onClose={() => setContactOpen(false)}
-      />
     </div>
   );
 }

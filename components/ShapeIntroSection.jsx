@@ -17,7 +17,7 @@ export default function ShapeIntroSection() {
   const sectionRef = useRef(null);
   const engineRef = useRef(null);
   const still = useReducedMotion();
-  const { scrollYProgress: enterRaw } = useScroll({ target: sectionRef, offset: ["start 85%", "start start"] });
+  const { scrollYProgress: enterRaw } = useScroll({ target: sectionRef, offset: ["start bottom", "start 35%"] }); // text starts appearing as soon as the section enters the screen
   const { scrollYProgress: pinRaw } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const enter = useSpring(enterRaw, SPRING);
   const pin = useSpring(pinRaw, SPRING);
@@ -40,9 +40,9 @@ export default function ShapeIntroSection() {
   }, [pin, still]);
 
   return (
-    <section ref={sectionRef} aria-labelledby="intro-heading" className={`bg-[#F7F4EF] text-[#171717] ${still ? "" : "h-[340vh]"}`}>
+    <section ref={sectionRef} aria-labelledby="intro-heading" className={`relative z-[1] -mt-px bg-[#FBEFF1] text-[#171717] ${still ? "" : "h-[340vh]"}`}>
       <div className={still ? "" : "sticky top-0 h-svh overflow-hidden"}>
-        <div className="mx-auto grid h-full min-h-svh max-w-[1320px] grid-cols-1 content-center items-center gap-6 px-5 py-20 max-lg:gap-4 max-lg:pt-20 max-lg:pb-4 lg:gap-12 sm:px-8 lg:grid-cols-2">
+        <div className="mx-auto grid h-full min-h-svh max-w-[1320px] grid-cols-1 content-start items-center gap-6 px-5 py-20 max-lg:gap-4 max-lg:pt-20 max-lg:pb-4 lg:content-center lg:gap-12 sm:px-8 lg:grid-cols-2">
           <div className="order-2 mx-auto aspect-square w-[min(85%,34svh)] max-w-[600px] lg:w-[min(96%,72svh)] lg:order-1">
             <svg ref={svgRef} aria-hidden="true" className="h-full w-full" />
           </div>
@@ -50,7 +50,7 @@ export default function ShapeIntroSection() {
           <div className="order-1 lg:order-2 lg:pl-10">
             <motion.div style={mark}><Asterisk className="h-10 w-10" /></motion.div>
             <motion.p style={tag} className="mt-4 max-w-[500px] text-right text-[11px] font-semibold uppercase tracking-[0.16em] text-[#171717]/55">{SHAPE_INTRO.tag}</motion.p>
-            <motion.h2 style={title} id="intro-heading" className="mt-2 text-[clamp(40px,5.4vw,82px)] font-normal uppercase leading-[1.02] tracking-[-0.04em]">
+            <motion.h2 style={title} id="intro-heading" className="mt-2 text-[clamp(40px,5.4vw,82px)] font-normal leading-[1.02] tracking-[-0.04em]">
               <span className="block">
                 {SHAPE_INTRO.first} <span aria-hidden="true" className="mx-1 inline-block h-[0.24em] w-[0.24em] rounded-full bg-[#C94B62] align-middle" /> {SHAPE_INTRO.second}
               </span>
@@ -58,7 +58,7 @@ export default function ShapeIntroSection() {
             </motion.h2>
             <motion.p style={text} className="mt-4 lg:mt-8 max-w-[420px] text-[15px] leading-relaxed text-[#171717]/65">{SHAPE_INTRO.text}</motion.p>
             <motion.div style={link} className="mt-4 flex max-w-[500px] justify-end">
-              <ArrowLink href="#wat-we-doen">{SHAPE_INTRO.cta}</ArrowLink>
+              <ArrowLink href={SHAPE_INTRO.ctaHref}>{SHAPE_INTRO.cta}</ArrowLink>
             </motion.div>
           </div>
         </div>

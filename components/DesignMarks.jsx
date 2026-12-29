@@ -33,9 +33,8 @@ export const PILLAR_KINDS = ["circle", "tile", "diamond"];
 export function Eyebrow({ children, dark = false, className = "" }) {
   return (
     <p
-      className={`inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${
-        dark ? "text-[#F7F4EF]/60" : "text-[#171717]/55"
-      } ${className}`}
+      className={`inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] ${dark ? "text-[#F7F4EF]/60" : "text-[#171717]/55"
+        } ${className}`}
     >
       <Asterisk className="h-3.5 w-3.5 text-[#C94B62]" />
       {children}
@@ -48,7 +47,7 @@ export function PillButton({ children, onClick, href, variant = "rose", classNam
   const styles = {
     rose: "bg-[#C94B62] text-white hover:bg-[#171717]",
     ink: "bg-[#171717] text-white hover:bg-[#C94B62]",
-    light: "bg-[#F7F4EF] text-[#171717] hover:bg-[#C94B62] hover:text-white",
+    light: "bg-[#FBEFF1] text-[#171717] hover:bg-[#C94B62] hover:text-white",
   }[variant];
   const cls = `inline-flex h-12 cursor-pointer items-center justify-center rounded-full px-7 text-[15px] font-medium transition-all duration-200 hover:-translate-y-0.5 ${styles} ${className}`;
   return href ? (
@@ -64,11 +63,10 @@ export function PillButton({ children, onClick, href, variant = "rose", classNam
 
 /** Underlined text link with clean colour and underline hover transition. */
 export function ArrowLink({ children, href, onClick, dark = false, external = false, className = "" }) {
-  const cls = `inline-flex cursor-pointer items-center border-b pb-1 text-[15px] font-medium transition-colors duration-200 ${
-    dark
+  const cls = `inline-flex cursor-pointer items-center border-b pb-1 text-[15px] font-medium transition-colors duration-200 ${dark
       ? "border-[#F7F4EF]/30 text-[#F7F4EF] hover:border-[#C94B62] hover:text-[#C94B62]"
       : "border-[#171717]/30 text-[#171717] hover:border-[#C94B62] hover:text-[#C94B62]"
-  } ${className}`;
+    } ${className}`;
   if (href)
     return (
       <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
@@ -86,3 +84,9 @@ export function ArrowLink({ children, href, onClick, dark = false, external = fa
 export function DotMatrix({ className = "" }) {
   return <div aria-hidden="true" className={`dot-matrix ${className}`} />;
 }
+
+// Dutch messages for the browser's required-field check (instead of "Please fill out this field")
+export const nlRequired = (msg) => ({
+  onInvalid: (e) => e.currentTarget.setCustomValidity(msg),
+  onInput: (e) => e.currentTarget.setCustomValidity(""),
+});

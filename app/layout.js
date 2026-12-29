@@ -11,6 +11,7 @@ const instrumentSans = localFont({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://towson.ai"),
   title: "Towson.AI — AI die past bij je organisatie en werkt in de praktijk",
   description:
     "Towson.AI helpt organisaties om AI-ideeën te vertalen naar onderbouwde keuzes en bruikbare toepassingen door besturing, architectuur en cultuur te verbinden.",
@@ -34,8 +35,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="nl" className={instrumentSans.variable}>
-      <body className="min-h-screen bg-[#F7F4EF] text-[#171717] antialiased">
+    // suppressHydrationWarning: browser extensions like Google Translate change <html> (lang, classes) before React loads
+    <html lang="nl" className={instrumentSans.variable} suppressHydrationWarning>
+      <body className="min-h-screen bg-[#FBEFF1] text-[#171717] antialiased">
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </body>
     </html>

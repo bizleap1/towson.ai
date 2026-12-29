@@ -1,9 +1,44 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { PillButton, ArrowLink } from "./DesignMarks";
+import { HERO_CONTENT } from "@/data/towsonData";
+
+const EASE = [0.22, 1, 0.36, 1];
+
+// opening animation: each heading line rises out of a mask, the rest fades up after it
+function RiseLine({ children, delay, still, className = "" }) {
+  return (
+    <span className={`block overflow-hidden pb-[0.08em] ${className}`}>
+      <motion.span
+        className="block"
+        initial={still ? false : { y: "105%" }}
+        animate={{ y: "0%" }}
+        transition={{ duration: 1, ease: EASE, delay }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}
+
+function FadeUp({ children, delay, still, className = "", as = "div" }) {
+  const Tag = motion[as];
+  return (
+    <Tag
+      className={className}
+      initial={still ? false : { opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease: EASE, delay }}
+    >
+      {children}
+    </Tag>
+  );
+}
 
 export default function HeroSection({ onOpenContact, children }) {
+  const still = useReducedMotion();
   const desktopVideoRef = useRef(null);
   const mobileVideoRef = useRef(null);
 
@@ -17,9 +52,12 @@ export default function HeroSection({ onOpenContact, children }) {
 
   return (
     <div id="home" className="-mt-18 overflow-x-clip">
-      <section className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-[#F7F4EF] text-[#171717] lg:h-svh lg:min-h-[620px] lg:justify-center">
+      <section className="relative flex flex-col overflow-hidden lg:min-h-svh bg-[#FBEFF1] text-[#171717] lg:h-svh lg:min-h-[620px] lg:justify-center">
         {/* Desktop full-bleed fit-to-screen WebM background video */}
-        <video
+        <motion.video
+          initial={still ? false : { opacity: 0, scale: 1.06 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.8, ease: EASE, delay: 0.1 }}
           ref={desktopVideoRef}
           autoPlay
           loop
@@ -31,75 +69,61 @@ export default function HeroSection({ onOpenContact, children }) {
         >
           <source src="/videos/towson-hero-desktop.webm" type="video/webm" />
           <source src="/videos/hero-video.mp4" type="video/mp4" />
-        </video>
+        </motion.video>
 
-        {/* Mobile 9:16 background video (top 40% Warm Ivory empty, lower 60% centred visual) */}
-        <video
-          ref={mobileVideoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center max-sm:top-auto max-sm:-left-[22.5%] max-sm:aspect-[9/16] max-sm:h-auto max-sm:w-[145%] max-sm:max-w-none max-sm:translate-y-[calc(15%_-_max(24px,(100svh_-_640px)*0.45))] max-sm:[mask-image:linear-gradient(to_bottom,transparent_55%,black_61%,black_79%,transparent_85%)] lg:hidden"
-        >
-          <source src="/videos/towson-hero-mobile.mp4" type="video/mp4" />
-        </video>
+        {/* Content: one block for every screen size (mobile = text on top, video below it) */}
+        <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 pt-24 sm:px-8 lg:px-8 lg:pt-20 lg:pb-8">
+          <div className="max-w-[560px] text-left">
+            <FadeUp as="p" delay={0.15} still={still} className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#171717]/65">
+              {HERO_CONTENT.eyebrow}
+            </FadeUp>
 
-        {/* Desktop content: left content vertically centred & balanced with right-side video */}
-        <div className="relative z-10 mx-auto hidden w-full max-w-[1320px] items-center px-8 pt-20 pb-8 lg:flex">
-          <div className="grid w-full grid-cols-[1.05fr_1fr] items-center gap-10">
-            <div className="relative z-10 max-w-[560px] text-left">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#171717]/65">
-                AI-TRANSFORMATIE
-              </p>
-
-              <h1 className="mt-3.5 text-[clamp(34px,3.8vw,58px)] font-normal uppercase leading-[1.02] tracking-[-0.04em] text-[#171717]">
-                <span className="block">AI die past bij je organisatie.</span>
-                <span className="block text-[#C94B62]">En werkt in de praktijk.</span>
-              </h1>
-
-              <p className="mt-5 text-[16px] leading-relaxed text-[#171717]/78">
-                Van AI-ambitie naar werkbare toepassingen.
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-6">
-                <PillButton onClick={() => onOpenContact?.("algemeen")}>Boek een gesprek</PillButton>
-                <ArrowLink href="#onze-aanpak" className="shrink-0">
-                  Bekijk onze aanpak
-                </ArrowLink>
-              </div>
-            </div>
-
-            <div aria-hidden="true" />
-          </div>
-        </div>
-
-        {/* Mobile content: upper 38-40%, left-aligned */}
-        <div className="relative z-10 w-full px-5 pt-22 pb-6 sm:px-8 lg:hidden">
-          <div className="max-w-[440px] text-left">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#171717]/65">
-              AI-TRANSFORMATIE
-            </p>
-
-            <h1 className="mt-3 text-[clamp(28px,7.4vw,40px)] font-normal uppercase leading-[1.02] tracking-[-0.04em] text-[#171717]">
-              <span className="block">AI die past bij je organisatie.</span>
-              <span className="block text-[#C94B62]">En werkt in de praktijk.</span>
+            <h1 className="mt-3 text-[clamp(30px,8vw,40px)] font-medium leading-[1.06] tracking-[-0.035em] text-[#171717] lg:mt-4 lg:text-[clamp(38px,3.6vw,54px)]">
+              <RiseLine delay={0.3} still={still}>{HERO_CONTENT.title}</RiseLine>
+              <RiseLine delay={0.45} still={still} className="text-[#C94B62]">{HERO_CONTENT.titleAccent}</RiseLine>
             </h1>
 
-            <p className="mt-3.5 text-[15px] leading-relaxed text-[#171717]/78">
-              Van AI-ambitie naar werkbare toepassingen.
-            </p>
+            <FadeUp as="p" delay={0.75} still={still} className="mt-4 max-w-[480px] text-[15px] leading-relaxed text-[#171717]/78 lg:mt-5 lg:text-[17px]">
+              {HERO_CONTENT.lead}
+            </FadeUp>
 
-            <div className="mt-5 flex flex-col items-start gap-3">
+            <FadeUp delay={0.9} still={still} className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 lg:mt-8">
               <PillButton onClick={() => onOpenContact?.("algemeen")}>Boek een gesprek</PillButton>
-              <ArrowLink href="#onze-aanpak" className="text-[14px]">
+              <ArrowLink href="#onze-aanpak" className="shrink-0 text-[14px] lg:text-[15px]">
                 Bekijk onze aanpak
               </ArrowLink>
-            </div>
+            </FadeUp>
           </div>
         </div>
+
+        {/* Mobile and tablet: the desktop video, scaled up and aligned right so its right ~70% (ring + coin) fills the width.
+            Original colours (no blend); a soft mask on all four edges melts its ivory into the pink. */}
+        <motion.div
+          initial={still ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, ease: EASE, delay: 0.9 }}
+          aria-hidden="true"
+          className="relative mt-2 -mb-2 h-[80vw] max-h-[460px] w-full overflow-hidden lg:hidden"
+        >
+          <video
+            ref={mobileVideoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            className="pointer-events-none absolute right-0 top-0 aspect-video h-full w-auto max-w-none"
+          >
+            <source src="/videos/towson-hero-desktop.webm" type="video/webm" />
+            <source src="/videos/hero-video.mp4" type="video/mp4" />
+          </video>
+          {/* pink layers instead of a CSS mask (works in every browser): light tint + soft fades on all edges */}
+          <div className="absolute inset-0 bg-[#FBEFF1]/20" />
+          <div className="absolute inset-x-0 -top-px h-[28%] bg-gradient-to-b from-[#FBEFF1] to-transparent" />
+          <div className="absolute inset-x-0 -bottom-px h-[34%] bg-gradient-to-t from-[#FBEFF1] from-15% to-transparent" />
+          <div className="absolute inset-y-0 left-0 w-[12%] bg-gradient-to-r from-[#FBEFF1] to-transparent" />
+          <div className="absolute inset-y-0 right-0 w-[8%] bg-gradient-to-l from-[#FBEFF1] to-transparent" />
+        </motion.div>
       </section>
 
       {children}

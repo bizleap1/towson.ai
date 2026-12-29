@@ -9,7 +9,7 @@ export default function KnowledgeSection() {
     <section
       id="kenniscentrum"
       aria-labelledby="knowledge-heading"
-      className="relative z-10 overflow-x-clip bg-[#EDEAE5] py-16 text-[#171717] md:py-24"
+      className="relative z-10 overflow-x-clip bg-[#F5E1E6] py-16 text-[#171717] md:py-24"
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
@@ -34,9 +34,9 @@ export default function KnowledgeSection() {
         >
           {KNOWLEDGE_SECTION.categories.map((item, idx) => (
             <StaggerItem key={item.id} className="h-full">
-              <article className="group flex h-full flex-col bg-[#F7F4EF] p-5 sm:p-6">
+              <article className="group flex h-full flex-col bg-[#FBEFF1] p-5 sm:p-6">
                 <ImageClipReveal delay={0.14 + idx * 0.08}>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EDEAE5]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F5E1E6]">
                     <img
                       src={item.image}
                       alt={item.imageAlt}

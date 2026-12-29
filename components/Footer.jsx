@@ -14,11 +14,11 @@ export default function Footer({ onOpenContact }) {
       <div className="mx-auto max-w-[1320px] px-5 pt-12 pb-8 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            {/* Unmodified logo on an ivory chip, so its colours stay exact */}
-            <a href="#home" aria-label="Towson.AI Home" className="inline-block rounded-full bg-[#F7F4EF] px-4 py-2">
-              <img src="/images/towson-logo.webp" alt="Towson.AI logo" className="h-7 w-auto object-contain" />
+            {/* white version of the logo, same as the navbar uses on dark sections */}
+            <a href="/" aria-label="Towson.AI Home" className="inline-block">
+              <img src="/images/towson-logo.webp" alt="Towson.AI logo" className="h-8 w-auto object-contain brightness-0 invert" />
             </a>
-            <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-[#F7F4EF]/65">{FOOTER_DATA.tagline}</p>
+            <p className="mt-6 max-w-[260px] text-[clamp(20px,1.8vw,26px)] leading-snug tracking-[-0.02em] text-[#F7F4EF]/85">{FOOTER_DATA.tagline}</p>
             <button
               type="button"
               onClick={() => onOpenContact("algemeen")}
@@ -28,7 +28,7 @@ export default function Footer({ onOpenContact }) {
             </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-5">
             {FOOTER_DATA.columns.map((col) => (
               <div key={col.heading}>
                 <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F7F4EF]/45">{col.heading}</h3>
@@ -61,10 +61,10 @@ export default function Footer({ onOpenContact }) {
           </div>
           <div className="flex flex-wrap items-center gap-6">
             <a href={FOOTER_DATA.legal.privacyUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#F7F4EF]">
-              Privacy policy
+              Privacy
             </a>
             <a href={FOOTER_DATA.legal.termsUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#F7F4EF]">
-              Algemene voorwaarden
+              Voorwaarden
             </a>
           </div>
         </div>
