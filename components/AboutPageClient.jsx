@@ -60,6 +60,9 @@ export default function AboutPageClient() {
                 <motion.p {...fade(0.35)} className="mt-6 max-w-[560px] text-[18px] leading-relaxed text-[#171717]/70">
                   {ABOUT_PAGE.intro}
                 </motion.p>
+                <motion.p {...fade(0.45)} className="mt-4 max-w-[620px] text-[16px] leading-relaxed text-[#171717]/60">
+                  {ABOUT_PAGE.intro2}
+                </motion.p>
               </div>
               <div aria-hidden="true" className="relative hidden h-[180px] lg:col-span-4 lg:block">
                 <DotMatrix className="absolute right-0 top-0 h-36 w-52 text-[#171717]/15" />

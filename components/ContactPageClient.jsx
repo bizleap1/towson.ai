@@ -128,75 +128,57 @@ function FloatingShapes({ still }) {
   );
 }
 
-// Google's map (a cross-origin iframe) does not re-layout its own content when the window is resized,
-// e.g. when switching to the phone view in Chrome DevTools: it stays drawn at the old size in a corner.
-// Re-mounting it after a resize makes it fill the box again.
-function useResizeKey() {
-  const [key, setKey] = useState(0);
-  useEffect(() => {
-    let t = 0;
-    let w = window.innerWidth;
-    const onResize = () => {
-      clearTimeout(t);
-      t = setTimeout(() => {
-        if (Math.abs(window.innerWidth - w) > 40) {
-          w = window.innerWidth;
-          setKey((k) => k + 1);
-        }
-      }, 300);
-    };
-    window.addEventListener("resize", onResize);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener("resize", onResize);
-    };
-  }, []);
-  return key;
-}
-
-function MapBox({ mapKey, rise }) {
+function MapBox({ rise }) {
+  // The map only loads once the box is on screen and has a real size. The iframe gets that size in pixels
+  // (not 100%), because Google's embed measures itself once on load and stayed stuck at 300x150 on phones.
+  // If the box size changes (rotate, resize), the iframe is reloaded at the new size.
   const box = useRef(null);
-  const [show, setShow] = useState(false);
+  const [size, setSize] = useState(null);
+  const [visible, setVisible] = useState(false);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShow(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "200px" }
-    );
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setVisible(true), { rootMargin: "200px" });
     io.observe(el);
-    return () => io.disconnect();
+    let t;
+    const ro = new ResizeObserver(([e]) => {
+      clearTimeout(t);
+      const w = Math.round(e.contentRect.width), h = Math.round(e.contentRect.height);
+      t = setTimeout(() => w > 0 && h > 0 && setSize((old) => (old && old.w === w && old.h === h ? old : { w, h })), 150);
+    });
+    ro.observe(el);
+    return () => {
+      io.disconnect();
+      ro.disconnect();
+      clearTimeout(t);
+    };
   }, []);
   return (
-    <motion.div
-      ref={box}
-      {...rise(0.1)}
-      className="relative mt-6 h-[340px] w-full overflow-hidden rounded-[8px] border border-[#171717]/10 bg-[#F5E1E6] shadow-[0_30px_80px_-50px_rgba(23,23,23,0.35)] sm:h-[420px]"
-    >
-      {show && (
-        <iframe
-          key={mapKey}
-          title="Kaart: Towson Nederland BV, Clarissenhof 5B, Vianen"
-          src={CONTACT_PAGE.mapEmbed}
-          width="100%"
-          height="100%"
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
-          referrerPolicy="no-referrer-when-downgrade"
-          allowFullScreen
-        />
-      )}
+    <motion.div {...rise(0.1)} className="mt-6">
+      <div
+        ref={box}
+        className="relative h-[340px] w-full overflow-hidden rounded-[8px] border border-[#171717]/10 bg-[#F5E1E6] shadow-[0_30px_80px_-50px_rgba(23,23,23,0.35)] sm:h-[420px]"
+      >
+        {visible && size && (
+          <iframe
+            key={`${size.w}x${size.h}`}
+            title="Kaart: Towson Nederland BV, Clarissenhof 5B, Vianen"
+            src={CONTACT_PAGE.mapEmbed}
+            width={size.w}
+            height={size.h}
+            style={{ display: "block", width: size.w, height: size.h, border: 0 }}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        )}
+      </div>
     </motion.div>
   );
 }
 
 export default function ContactPageClient() {
   const still = useReducedMotion();
-  const mapKey = useResizeKey();
   const fade = (delay) => (still ? {} : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease: EASE, delay } });
   const rise = (delay) => (still ? {} : { initial: { opacity: 0, y: 40 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.9, ease: EASE, delay } });
 
@@ -268,7 +250,7 @@ export default function ContactPageClient() {
           </motion.div>
 
           {/* map, like on the live contact page: normal colours, interactive, rounded to match the card */}
-          <MapBox mapKey={mapKey} rise={rise} />
+          <MapBox rise={rise} />
         </div>
       </section>
     </SubPageClient>

@@ -3,7 +3,8 @@
 /*
  * SEO: old towson.ai URLs that do not exist in the new site get a permanent (301/308) redirect to the
  * closest new page, so Google passes their ranking on. Pages that still exist keep their old URL
- * (/contact, /kenniscentrum, /blogs, /over-ons, /privacy-policy, /alg-voorwaarden) and need no redirect.
+ * (/contact, /kenniscentrum, /blogs, /over-ons, /privacy-policy, /alg-voorwaarden, and the four
+ * training pages /ai-geletterdheid, /ai-basics, /workshop-prompting-gevorderd, /workshop-ai-ethiek-en-veiligheid) and need no redirect.
  * Still to decide with the client (no redirect yet): /apollo-*, /werken-bij, /faq.
  */
 const gone = [
@@ -16,11 +17,6 @@ const gone = [
   ["/implementatiecoaching", "/"],
   ["/ethisch-advies", "/"],
   ["/ai-prompt-coaching", "/"],
-  // training pages, now on /trainingen
-  ["/ai-geletterdheid", "/trainingen"],
-  ["/ai-basics", "/trainingen"],
-  ["/workshop-prompting-gevorderd", "/trainingen"],
-  ["/workshop-ai-ethiek-en-veiligheid", "/trainingen"],
   // webinars, now part of the kenniscentrum
   ["/webinar", "/kenniscentrum"],
 ];

@@ -87,7 +87,11 @@ export default function HeroSection({ onOpenContact, children }) {
               {HERO_CONTENT.lead}
             </FadeUp>
 
-            <FadeUp delay={0.9} still={still} className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 lg:mt-8">
+            <FadeUp as="p" delay={0.85} still={still} className="mt-3 max-w-[500px] text-[15px] leading-relaxed text-[#171717]/70 lg:mt-4 lg:text-[16px]">
+              {HERO_CONTENT.lead2}
+            </FadeUp>
+
+            <FadeUp delay={1} still={still} className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 lg:mt-8">
               <PillButton onClick={() => onOpenContact?.("algemeen")}>Boek een gesprek</PillButton>
               <ArrowLink href="#onze-aanpak" className="shrink-0 text-[14px] lg:text-[15px]">
                 Bekijk onze aanpak

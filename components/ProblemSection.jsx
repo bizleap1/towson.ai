@@ -1,21 +1,22 @@
 "use client";
 
 /**
- * Reference 0:05–0:14. The screen pins while you scroll: white balls on black, grey columns rise
- * and fill the screen, balls drop out, squares tumble away. Then the text fades in line by line.
+ * Transition out of the diagram section: the dark centre where the three circles overlap opens up like a lens
+ * and fills the screen, while the three brand shapes split apart from that centre and drift away.
+ * Then "HERKENBAAR? / AI is er al." fades in line by line. The screen is pinned while this plays.
  */
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
 import { PROBLEM_SECTION } from "@/data/towsonData";
-import { Asterisk, ArrowLink, PillButton } from "./DesignMarks";
+import { Asterisk, ArrowLink, PillButton, PillarShape, PILLAR_COLOURS, PILLAR_KINDS } from "./DesignMarks";
 
 const rand = (n) => Math.abs(Math.sin(n * 127.1 + 311.7) * 43758.5453) % 1;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const range = (v, a, b) => clamp((v - a) / (b - a));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
-const ANIM_END = 0.6; // share of the pinned scroll used by the canvas animation
+const ANIM_END = 0.42; // share of the pinned scroll used by the lens transition
 
 // Ball paths measured from the reference frames: x, then y at each moment in TIMES (0..1 of the screen)
 const TIMES = [6.0, 6.5, 7.0, 8.0, 8.75, 9.5, 10.0, 10.7];
@@ -105,10 +106,50 @@ function draw(ctx, W, H, t) {
   });
 }
 
+// end positions in the left column (desktop) / top-right corner (phone), lined up with the heading lines
+const SIDE = [
+  { x: 6, y: 30 },
+  { x: 10, y: 44 },
+  { x: 5, y: 58 },
+];
+const SIDE_MOBILE = [
+  { x: 74, y: 12 },
+  { x: 82, y: 12 },
+  { x: 90, y: 12 },
+];
+
+function ShapeToSide({ kind, colour, i, split, origin, scale, rotate }) {
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const set = () => setMobile(mq.matches);
+    set();
+    mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
+  const end = (mobile ? SIDE_MOBILE : SIDE)[i];
+  // small spread first (they split apart), then the glide to the side
+  const spread = [[-9, -6], [9, -4], [0, 9]][i];
+  const left = useTransform(split, (t) => {
+    const a = Math.min(1, t * 2.2), b = Math.max(0, (t - 0.35) / 0.65);
+    const sx = origin.x + spread[0] * a;
+    return `${sx + (end.x - sx) * b}%`;
+  });
+  const top = useTransform(split, (t) => {
+    const a = Math.min(1, t * 2.2), b = Math.max(0, (t - 0.35) / 0.65);
+    const sy = origin.y - 10 + spread[1] * a;
+    return `${sy + (end.y - sy) * b}%`;
+  });
+  return (
+    <motion.span className="absolute" style={{ left, top, scale, rotate, translateX: "-50%", translateY: "-50%" }}>
+      <PillarShape kind={kind} colour={colour} className="h-12 w-12 sm:h-14 sm:w-14" />
+    </motion.span>
+  );
+}
+
 export default function ProblemSection({ onOpenContact }) {
   const [active, setActive] = useState(0); // which problem the 3-dot pager shows
   const sectionRef = useRef(null);
-  const canvasRef = useRef(null);
   const still = useReducedMotion();
   const [started, setStarted] = useState(false);
   const [covering, setCovering] = useState(false);
@@ -120,20 +161,8 @@ export default function ProblemSection({ onOpenContact }) {
   const render = () => {
     const p = smooth.get();
     const raw = scrollYProgress.get();
-    const c = canvasRef.current;
-    if (!c) return;
-    const { width, height } = c.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (c.width !== Math.round(width * dpr) || c.height !== Math.round(height * dpr)) {
-      c.width = Math.round(width * dpr);
-      c.height = Math.round(height * dpr);
-    }
-    const ctx = c.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    draw(ctx, width, height, 6 + clamp(p / ANIM_END) * 6);
-    c.style.opacity = 1 - range(p, ANIM_END - 0.01, ANIM_END + 0.02);
-    setStarted(raw > 0); // hard cut from the shapes screen, no scrolling seam
-    setCovering(raw > 0 && p < ANIM_END); // hide the navbar while the animation runs
+    setStarted(raw > 0);
+    setCovering(raw > 0 && p < ANIM_END); // hide the navbar while the transition runs
   };
   useMotionValueEvent(smooth, "change", () => !still && render());
   useMotionValueEvent(scrollYProgress, "change", () => !still && render());
@@ -158,27 +187,59 @@ export default function ProblemSection({ onOpenContact }) {
     const opacity = useTransform(smooth, (v) => ease(range(v, from, from + 0.07)));
     return still ? undefined : { opacity };
   };
-  const line1 = useFade(0.61), line2 = useFade(0.64), line3 = useFade(0.67);
-  const deco = useFade(0.63), intro = useFade(0.7), link = useFade(0.72), bottom = useFade(0.75);
-  const decoX = useTransform(smooth, [0.63, 0.75], [-60, 0]);
-  const drift = useTransform(smooth, [0.6, 1], [30, -30]);
+  const line1 = useFade(0.44), line2 = useFade(0.47), line3 = useFade(0.5);
+  const deco = useFade(0.46), intro = useFade(0.53), link = useFade(0.55), bottom = useFade(0.58);
+
+  // lens: grows from the centre of the diagram (left column on desktop, lower middle on phones)
+  // the diagram scrolls up while this section takes over, so the lens centre moves up with it
+  // (this section's pinned scroll is 220vh: 320vh tall minus the 100vh overlap)
+  const [origin, setOrigin] = useState({ x: 27, y: 53 });
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const set = () => setOrigin(mq.matches ? { x: 27, y: 53 } : { x: 50, y: 70 });
+    set();
+    mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
+  const lens = useTransform(smooth, (v) => {
+    // leaving: the bottom edge lifts as one even arc across the full width (dark dome), into "Wat we doen"
+    if (v > 0.86) {
+      const k = ease(range(v, 0.86, 1));
+      return `ellipse(78% ${(150 - k * 58).toFixed(2)}% at 50% 0%)`;
+    }
+    const t = ease(range(v, 0, ANIM_END));
+    if (t >= 1) return "none";
+    const follow = Math.min(v, ANIM_END) * 220; // lens centre moves up with the diagram only while it opens
+    return `circle(${(t * 160).toFixed(2)}% at ${origin.x}% ${(origin.y - follow).toFixed(2)}%)`;
+  });
+  // the three shapes start stacked on the lens centre (big), split apart, then glide into the left column
+  // where they stay as the section's side marks, lined up with the three heading lines
+  const split = useTransform(smooth, (v) => ease(range(v, 0.02, ANIM_END + 0.06)));
+  const shapeFade = useTransform(smooth, (v) => Math.min(1, range(v, 0, 0.05) * 1.2));
+  const shapeScale = useTransform(split, (t) => 2.2 - t * 1.5);
+  const shapeRotate = useTransform(split, (t) => t * 180);
 
   return (
-    <section ref={sectionRef} aria-labelledby="problem-heading" className={`relative text-[#F7F4EF] ${still ? "bg-[#171717]" : ""} ${still ? "" : "-mt-[100svh] h-[650vh]"}`}>
-      <div className={`${still ? "relative min-h-svh" : "sticky top-0 h-svh"} overflow-hidden bg-[#171717] ${covering ? "z-50" : "z-10"} ${still || started ? "" : "invisible"}`}>
-        {!still && <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />}
+    <section ref={sectionRef} aria-labelledby="problem-heading" className={`relative text-[#F7F4EF] ${still ? "bg-[#171717]" : ""} ${still ? "" : "-mt-[100svh] h-[320vh]"}`}>
+      <motion.div
+        style={still ? undefined : { clipPath: lens, WebkitClipPath: lens }}
+        className={`${still ? "relative min-h-svh" : "sticky top-0 h-svh"} overflow-hidden bg-[#171717] ${covering ? "z-50" : "z-10"} ${still || started ? "" : "invisible"}`}
+      >
+        {!still && (
+          <motion.div aria-hidden="true" style={{ opacity: shapeFade }} className="pointer-events-none absolute inset-0">
+            {PILLAR_KINDS.map((k, i) => (
+              <ShapeToSide key={k} kind={k} colour={PILLAR_COLOURS[i]} i={i} split={split} origin={origin} scale={shapeScale} rotate={shapeRotate} />
+            ))}
+          </motion.div>
+        )}
 
-        {/* dots and bars down the left side, aligned with lines 1, 2, 3 and description */}
-        <motion.div style={still ? undefined : { ...deco, x: decoX }} aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block">
-          {[["2%", "29%"], ["8%", "43%"], ["3%", "57%"], ["9%", "72%"], ["4%", "80%"]].map(([left, top], i) => (
-            <motion.span key={i} className="absolute flex items-center" style={{ left, top, y: still || i % 2 ? 0 : drift }}>
-              <span className="-mr-4 h-7 w-16 bg-[#F7F4EF]/[0.05]" />
-              <span className="h-7 w-7 rounded-full bg-[#FBEFF1]" />
-            </motion.span>
-          ))}
-        </motion.div>
 
         <div className="relative mx-auto flex h-full max-w-[1220px] flex-col justify-center px-5 pt-16 sm:px-8 lg:pl-24">
+          {/* "HERKENBAAR?" label from the concept, fades in with the first heading line */}
+          <motion.p style={line1} className="mb-4 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F7F4EF]/60 sm:mb-6 sm:pl-16">
+            <span aria-hidden="true" className="h-[1px] w-6 bg-[#C94B62]" />
+            {PROBLEM_SECTION.eyebrow}
+          </motion.p>
           <h2 id="problem-heading" className="text-[clamp(38px,min(6vw,10.5svh),96px)] font-normal leading-[1.02] tracking-[-0.03em]">
             <motion.span style={line1} className="flex items-center gap-[0.25em] sm:pl-16">
               <Asterisk className="h-[0.7em] w-[0.7em] shrink-0 text-[#C94B62]" />
@@ -249,7 +310,7 @@ export default function ProblemSection({ onOpenContact }) {
             </motion.div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

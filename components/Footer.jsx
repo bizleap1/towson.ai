@@ -60,10 +60,10 @@ export default function Footer({ onOpenContact }) {
             <p>{FOOTER_DATA.legal.copyright}</p>
           </div>
           <div className="flex flex-wrap items-center gap-6">
-            <a href={FOOTER_DATA.legal.privacyUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#F7F4EF]">
+            <a href={FOOTER_DATA.legal.privacyUrl} className="transition-colors hover:text-[#F7F4EF]">
               Privacy
             </a>
-            <a href={FOOTER_DATA.legal.termsUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#F7F4EF]">
+            <a href={FOOTER_DATA.legal.termsUrl} className="transition-colors hover:text-[#F7F4EF]">
               Voorwaarden
             </a>
           </div>
