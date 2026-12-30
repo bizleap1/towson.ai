@@ -51,18 +51,18 @@ export default function ApproachSection() {
 
         {/* desktop: horizontal road */}
         <motion.div {...inView} className="relative mt-16 hidden lg:block">
-          <div aria-hidden="true" className="absolute left-[22px] right-[22px] top-[22px] h-px bg-[#F7F4EF]/15" />
+          <div aria-hidden="true" className="absolute left-[22px] right-[calc((100%-96px)/5-22px)] top-[22px] h-px bg-[#F7F4EF]/15" />
           <motion.div
             aria-hidden="true"
             variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: DRAW, ease: "linear", delay: START } } }}
-            className="absolute left-[22px] right-[22px] top-[21px] h-[3px] origin-left rounded-full bg-[#C94B62]"
+            className="absolute left-[22px] right-[calc((100%-96px)/5-22px)] top-[21px] h-[3px] origin-left rounded-full bg-[#C94B62]"
           />
           {!still && (
             <motion.span
               aria-hidden="true"
               variants={{
                 hidden: { left: "22px", opacity: 0 },
-                show: { left: "calc(100% - 22px)", opacity: [0, 1, 1, 0], transition: { duration: DRAW, ease: "linear", delay: START } },
+                show: { left: "calc(100% - (100% - 96px) / 5 + 22px)", opacity: [0, 1, 1, 0], transition: { duration: DRAW, ease: "linear", delay: START } },
               }}
               className="absolute top-[22px] z-20 -translate-x-1/2 -translate-y-1/2"
             >
