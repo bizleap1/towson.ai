@@ -26,6 +26,7 @@ export default function Navbar({ onOpenContact }) {
     let frame = 0;
 
     const detectDark = () => {
+      if (window.scrollY < 40) return setDark(false);
       const h = headerRef.current?.offsetHeight || 72;
       const els = document.elementsFromPoint(window.innerWidth / 2, h + 2);
       for (const el of els) {
@@ -63,14 +64,23 @@ export default function Navbar({ onOpenContact }) {
       detectDark();
     };
 
+    // the pinned scroll animations below finish a moment after the scrolling stops (spring), so check
+    // the colour under the bar again once things have settled; otherwise it can stay on "dark" at the top
+    let settle1 = 0, settle2 = 0;
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
+      clearTimeout(settle1);
+      clearTimeout(settle2);
+      settle1 = setTimeout(detectDark, 200);
+      settle2 = setTimeout(detectDark, 700);
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(settle1);
+      clearTimeout(settle2);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -107,6 +117,8 @@ export default function Navbar({ onOpenContact }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(settle1);
+      clearTimeout(settle2);
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
