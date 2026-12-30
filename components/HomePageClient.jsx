@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Navbar from "./Navbar";
 import HeroSection from "./HeroSection";
-import ShapeIntroSection from "./ShapeIntroSection";
 import ProblemSection from "./ProblemSection";
 import ServicesSection from "./ServicesSection";
 import ApproachSection from "./ApproachSection";
@@ -44,11 +43,11 @@ export default function HomePageClient() {
 
       <main id="main-content" className="flex-1">
         <HeroSection onOpenContact={handleOpenContact}>
-          <ShapeIntroSection />
           <ProblemSection onOpenContact={handleOpenContact} />
         </HeroSection>
-        <ServicesSection onOpenContact={handleOpenContact} />
+        {/* order follows the concept: Drie vragen, then Van een goede vraag (roadmap), then Onze aanpak */}
         <ThreeQuestionsSection />
+        <ServicesSection />
         <ApproachSection />
         <TeamSection onOpenContact={handleOpenContact} />
         <FinalCtaSection topic={contact.topic} requestId={contact.id} />

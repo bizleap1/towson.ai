@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect } from "react";
+import { motion, useReducedMotion, useMotionValue, animate } from "framer-motion";
+import VennDiagram from "./VennDiagram";
 import { PillButton, ArrowLink } from "./DesignMarks";
 import { HERO_CONTENT } from "@/data/towsonData";
 
@@ -37,43 +38,23 @@ function FadeUp({ children, delay, still, className = "", as = "div" }) {
   );
 }
 
+// Hero from slide 1 of the concept: text left, the Mensen / Processen / Data en AI diagram right
+// (the client asked for this graphic instead of the background video). The diagram builds itself on load:
+// circles slide together, icons appear, lines draw out, labels fade in.
 export default function HeroSection({ onOpenContact, children }) {
   const still = useReducedMotion();
-  const desktopVideoRef = useRef(null);
-  const mobileVideoRef = useRef(null);
-
+  const build = useMotionValue(still ? 1 : 0);
   useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      desktopVideoRef.current?.pause();
-      mobileVideoRef.current?.pause();
-    }
-  }, []);
+    if (still) return build.set(1);
+    const a = animate(build, 1, { duration: 2.6, delay: 0.5, ease: [0.4, 0, 0.2, 1] });
+    return () => a.stop();
+  }, [still, build]);
 
   return (
     <div id="home" className="-mt-18 overflow-x-clip">
-      <section className="relative flex flex-col overflow-hidden lg:min-h-svh bg-[#FBEFF1] text-[#171717] lg:h-svh lg:min-h-[620px] lg:justify-center">
-        {/* Desktop full-bleed fit-to-screen WebM background video */}
-        <motion.video
-          initial={still ? false : { opacity: 0, scale: 1.06 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.8, ease: EASE, delay: 0.1 }}
-          ref={desktopVideoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-right lg:block"
-        >
-          <source src="/videos/towson-hero-desktop.webm" type="video/webm" />
-          <source src="/videos/hero-video.mp4" type="video/mp4" />
-        </motion.video>
-
-        {/* Content: one block for every screen size (mobile = text on top, video below it) */}
-        <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 pt-24 sm:px-8 lg:px-8 lg:pt-20 lg:pb-8">
-          <div className="max-w-[560px] text-left">
+      <section className="relative bg-[#FBEFF1] text-[#171717] lg:flex lg:h-svh lg:min-h-[640px] lg:items-center">
+        <div className="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-6 px-5 pb-10 pt-24 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:pb-8 lg:pt-20">
+          <div className="max-w-[580px] text-left lg:col-span-6">
             <FadeUp as="p" delay={0.15} still={still} className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#171717]/65">
               {HERO_CONTENT.eyebrow}
             </FadeUp>
@@ -98,36 +79,11 @@ export default function HeroSection({ onOpenContact, children }) {
               </ArrowLink>
             </FadeUp>
           </div>
-        </div>
 
-        {/* Mobile and tablet: the desktop video, scaled up and aligned right so its right ~70% (ring + coin) fills the width.
-            Original colours (no blend); a soft mask on all four edges melts its ivory into the pink. */}
-        <motion.div
-          initial={still ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: EASE, delay: 0.9 }}
-          aria-hidden="true"
-          className="relative mt-2 -mb-2 h-[80vw] max-h-[460px] w-full overflow-hidden lg:hidden"
-        >
-          <video
-            ref={mobileVideoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className="pointer-events-none absolute right-0 top-0 aspect-video h-full w-auto max-w-none"
-          >
-            <source src="/videos/towson-hero-desktop.webm" type="video/webm" />
-            <source src="/videos/hero-video.mp4" type="video/mp4" />
-          </video>
-          {/* pink layers instead of a CSS mask (works in every browser): light tint + soft fades on all edges */}
-          <div className="absolute inset-0 bg-[#FBEFF1]/20" />
-          <div className="absolute inset-x-0 -top-px h-[28%] bg-gradient-to-b from-[#FBEFF1] to-transparent" />
-          <div className="absolute inset-x-0 -bottom-px h-[34%] bg-gradient-to-t from-[#FBEFF1] from-15% to-transparent" />
-          <div className="absolute inset-y-0 left-0 w-[12%] bg-gradient-to-r from-[#FBEFF1] to-transparent" />
-          <div className="absolute inset-y-0 right-0 w-[8%] bg-gradient-to-l from-[#FBEFF1] to-transparent" />
-        </motion.div>
+          <div className="mx-auto aspect-[15/14] w-[min(100%,440px)] lg:col-span-6 lg:w-[min(100%,74svh,600px)]">
+            <VennDiagram progress={build} still={still} />
+          </div>
+        </div>
       </section>
 
       {children}
